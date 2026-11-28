@@ -115,4 +115,87 @@ class Product extends Model
     {
         return route('shop.details', ['id' => $this->id]);
     }
+
+    /**
+     * Compute a deterministic bounded (50-99) Island-Context Match Relevance Score.
+     *
+     * @param  array<string, mixed>|null  $preferences
+     */
+    public function getMatchScore(?array $preferences = null): int
+    {
+        $ipScore = match (strtoupper((string) $this->ip_rating)) {
+            'IP68' => 28,
+            'IP67' => 25,
+            'IP65' => 22,
+            'IP54' => 18,
+            default => 14,
+        };
+
+        $cameraScore = ($this->has_ois ? 16 : 6) + min(10, (int) round(((int) $this->main_camera_mp) / 5));
+
+        $refreshScore = $this->display_refresh_hz >= 144
+            ? 18
+            : ($this->display_refresh_hz >= 120 ? 15 : 10);
+
+        $batteryScore = $this->battery_mah >= 5400
+            ? 14
+            : ($this->battery_mah >= 5000 ? 12 : 9);
+
+        $memoryScore = ($this->ram_gb >= 16 ? 8 : ($this->ram_gb >= 12 ? 7 : 5))
+            + ($this->storage_gb >= 512 ? 6 : 4);
+
+        $total = $ipScore + $cameraScore + $refreshScore + $batteryScore + $memoryScore;
+
+        return max(50, min(99, $total));
+    }
+
+    /**
+     * Generate a concise human-readable reason for the Match Relevance Score.
+     */
+    public function getMatchSummary(): string
+    {
+        $oisLabel = $this->has_ois ? 'OIS ' : '';
+
+        return "{$this->ip_rating} Island Durability • {$this->main_camera_mp}MP {$oisLabel}Optics • {$this->display_refresh_hz}Hz";
+    }
+
+    /**
+     * Get the primary ROM label for display on cards.
+     */
+    public function getPrimaryRomLabel(): string
+    {
+        $variants = $this->relationLoaded('firmwareVariants')
+            ? $this->firmwareVariants
+            : $this->firmwareVariants()->get();
+
+        if ($variants->isEmpty()) {
+            return 'Global ROM';
+        }
+
+        if ($variants->contains('rom_type', 'Global')) {
+            return 'Global ROM';
+        }
+
+        if ($variants->contains('rom_type', 'EEA')) {
+            return 'EEA ROM';
+        }
+
+        return $variants->first()->rom_type.' ROM';
+    }
+
+    /**
+     * Determine whether any firmware variant supports Digicel/Bmobile AWS Band 4.
+     */
+    public function supportsBand4(): bool
+    {
+        $variants = $this->relationLoaded('firmwareVariants')
+            ? $this->firmwareVariants
+            : $this->firmwareVariants()->get();
+
+        if ($variants->isEmpty()) {
+            return true;
+        }
+
+        return $variants->contains('supports_band_4', true);
+    }
 }

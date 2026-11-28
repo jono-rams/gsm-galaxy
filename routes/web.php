@@ -1,14 +1,13 @@
 <?php
 
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CartController;
-use App\Http\Controllers\DetailController;
-use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CheckoutPaymentController;
 use App\Http\Controllers\CheckoutSuccessController;
-
+use App\Http\Controllers\DetailController;
+use App\Http\Controllers\ProductController;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 
 Auth::routes();
 
@@ -20,7 +19,7 @@ Route::get('/store', [ProductController::class, 'index'])->name('store.index');
 Route::get('/shop', [ProductController::class, 'index'])->name('shop.index');
 
 Route::get('/details/{id}', [DetailController::class, 'index'])->name('store.details');
-Route::get('/details/{id}', [DetailController::class, 'index'])->name('shop.details');
+Route::get('/shop/details/{id}', [DetailController::class, 'index'])->name('shop.details');
 
 Route::get('/contact', [App\Http\Controllers\ContactController::class, 'index'])->name('contact.index');
 Route::post('/contact', [App\Http\Controllers\ContactController::class, 'store'])->name('contact.store');
@@ -45,5 +44,4 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/checkout/success/{id}', [CheckoutSuccessController::class, 'index'])->name('checkout.success');
 });
 
-
-include('filament-routes.php');
+include 'filament-routes.php';
