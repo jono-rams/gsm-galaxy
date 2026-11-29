@@ -6,9 +6,6 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div class="lg:col-span-7 animate-fade-in-up">
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-purple-100 text-brand-purple mb-4">
-                    Decision Intelligence for Mobile Telecommunications
-                </span>
                 <h1 class="text-4xl tracking-tight font-extrabold text-brand-dark sm:text-5xl md:text-6xl leading-tight">
                     Eliminate Choice Overload.
                     <span class="block text-transparent bg-clip-text bg-gradient-to-r from-brand-purple to-brand-blue">
@@ -16,7 +13,7 @@
                     </span>
                 </h1>
                 <p class="mt-4 text-base text-gray-600 sm:text-lg max-w-2xl">
-                    Discover flagship killers from Xiaomi, Vivo, Nothing, and Sony — scored dynamically for Caribbean IP68 durability, high-contrast camera optics, and local Digicel/Bmobile AWS Band 4 compatibility.
+                    Discover flagship killers from Xiaomi, Vivo, Nothing, and Sony. Scored dynamically for Caribbean IP68 durability, high-contrast camera optics, and local Digicel/Bmobile AWS Band 4 compatibility.
                 </p>
                 <div class="mt-8 flex flex-col sm:flex-row gap-3">
                     <a href="{{ route('store.index') }}" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg text-base font-semibold text-white bg-brand-purple hover:bg-brand-blue transition duration-200 shadow-md no-underline">

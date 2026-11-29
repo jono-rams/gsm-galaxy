@@ -6,6 +6,7 @@ use App\Http\Controllers\CheckoutPaymentController;
 use App\Http\Controllers\CheckoutSuccessController;
 use App\Http\Controllers\CompareController;
 use App\Http\Controllers\DetailController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -35,11 +36,15 @@ Route::middleware(['auth'])->group(function () {
 
     Route::put('/cart', [CartController::class, 'store'])->name('cart.store');
 
+    Route::patch('/cart/{id}', [CartController::class, 'update'])->name('cart.update');
+
     Route::get('/cart/add/{id}', [CartController::class, 'addToCartFromStore'])->name('cart.addfromstorepage');
 
     Route::delete('/cart/{id}', [CartController::class, 'destroy'])->name('cart.destroy');
 
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
+
+    Route::post('/checkout', [CheckoutController::class, 'process'])->name('checkout.process');
 
     Route::post('/checkout/points', [CheckoutController::class, 'points'])->name('checkout.points');
 
@@ -48,6 +53,12 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/checkout/{payment}/testing', [CheckoutPaymentController::class, 'index'])->name('checkout.success.testing');
 
     Route::get('/checkout/success/{id}', [CheckoutSuccessController::class, 'index'])->name('checkout.success');
+
+    Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+
+    Route::get('/orders/{id}/confirmation', [CheckoutSuccessController::class, 'index'])->name('orders.confirmation');
+
+    Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
 });
 
 include 'filament-routes.php';

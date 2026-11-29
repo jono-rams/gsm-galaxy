@@ -50,4 +50,21 @@ class Order extends Model
     {
         return $this->hasMany(OrderProduct::class, 'order_id');
     }
+
+    public function shipping(): BelongsTo
+    {
+        return $this->belongsTo(Shipping::class, 'shipping_id');
+    }
+
+    /**
+     * Get Tailwind CSS badge classes for the order's fulfilment status.
+     */
+    public function getStatusBadgeClasses(): string
+    {
+        return match ($this->order_status) {
+            'Delivered' => 'bg-green-100 text-green-800 border-green-200',
+            'Dispatched' => 'bg-blue-100 text-brand-blue border-blue-200',
+            default => 'bg-amber-100 text-amber-800 border-amber-200',
+        };
+    }
 }

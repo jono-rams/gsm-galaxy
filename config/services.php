@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+    'stripe' => [
+        'secret' => env('STRIPE_SECRET'),
+        'currency' => env('STRIPE_CURRENCY', 'ttd'),
+        'shipping_id_1' => env('SHIPPING_ID_1'),
+        'shipping_id_2' => env('SHIPPING_ID_2'),
+        'shipping_id_3' => env('SHIPPING_ID_3'),
+    ],
+
 ];

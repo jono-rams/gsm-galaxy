@@ -118,6 +118,9 @@
                                     <a href="{{ route('cart.index') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 no-underline">
                                         Shopping Cart ({{ $cartCount }})
                                     </a>
+                                    <a href="{{ route('orders.index') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 no-underline">
+                                        My Orders &amp; Receipts
+                                    </a>
                                     <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 no-underline">
                                         {{ __('Logout') }}
                                     </a>
@@ -152,6 +155,9 @@
                     <a href="{{ route('compare.index') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">Compare Specs ({{ $compareCount }})</a>
                     <a href="{{ route('contact.index') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">Contact Us</a>
                     <a href="{{ route('cart.index') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">Cart ({{ $cartCount }})</a>
+                    @auth
+                        <a href="{{ route('orders.index') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">My Orders</a>
+                    @endauth
                     @guest
                         @if (Route::has('login'))
                             <a href="{{ route('login') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">{{ __('Login') }}</a>
