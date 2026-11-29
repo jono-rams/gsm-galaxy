@@ -14,7 +14,7 @@ class SchemaAndSeedTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_database_seeds_boutique_handsets_variants_and_users(): void
+    public function test_database_seeds_handsets_variants_and_users(): void
     {
         $this->seed(DatabaseSeeder::class);
 

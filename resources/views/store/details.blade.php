@@ -33,7 +33,7 @@
         <nav class="text-xs text-gray-500 mb-6 flex items-center gap-2">
             <a href="{{ route('home') }}" class="hover:text-brand-purple no-underline">Home</a>
             <span>/</span>
-            <a href="{{ route('store.index') }}" class="hover:text-brand-purple no-underline">Boutique Store</a>
+            <a href="{{ route('store.index') }}" class="hover:text-brand-purple no-underline">Products</a>
             <span>/</span>
             <span class="text-brand-dark font-semibold">{{ $product->model_name ?? $product->title }}</span>
         </nav>
@@ -57,7 +57,7 @@
                     </div>
 
                     <div class="mt-4 p-3 rounded-lg bg-white border border-gray-200 text-xs text-gray-600">
-                        <span class="font-bold text-brand-purple block mb-0.5">Heuristic Match Breakdown</span>
+                        <span class="font-bold text-brand-purple block mb-0.5">Why It Matches You</span>
                         <span class="font-mono">{{ $product->getMatchSummary() }}</span>
                     </div>
                 </div>
@@ -225,7 +225,7 @@
         <!-- Related Handsets -->
         @if ($relatedProducts->isNotEmpty())
             <div class="mt-10">
-                <h2 class="text-xl font-extrabold text-brand-dark mb-4">Compare Similar Boutique Handsets</h2>
+                <h2 class="text-xl font-extrabold text-brand-dark mb-4">Compare Similar Smartphones</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
                     @foreach ($relatedProducts as $related)
                         <div class="bg-white rounded-xl border border-gray-200 p-5 flex flex-col justify-between shadow-sm">

@@ -260,7 +260,7 @@ class AppSeeder extends Seeder
                 'image_name' => 'iphone1-3.jpg',
                 'image_url' => '/images/hero_phone.jpg',
                 'classification' => 'default',
-                'short_description' => 'Accessible boutique value with dual 50MP OIS cameras, 120Hz AMOLED, and 5000mAh two-day battery.',
+                'short_description' => 'Accessible flagship value with dual 50MP OIS cameras, 120Hz AMOLED, and 5000mAh two-day battery.',
                 'full_description' => 'Nothing Phone (2a) brings iconic transparent aesthetics, 50MP OIS main camera stability, and 5000mAh battery efficiency to an accessible TTD price bracket.',
                 'variants' => [
                     [

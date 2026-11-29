@@ -16,14 +16,14 @@
                     </span>
                 </h1>
                 <p class="mt-4 text-base text-gray-600 sm:text-lg max-w-2xl">
-                    Discover boutique flagship killers from Xiaomi, Vivo, Nothing, and Sony — scored dynamically for Caribbean IP68 durability, high-contrast camera optics, and local Digicel/Bmobile AWS Band 4 compatibility.
+                    Discover flagship killers from Xiaomi, Vivo, Nothing, and Sony — scored dynamically for Caribbean IP68 durability, high-contrast camera optics, and local Digicel/Bmobile AWS Band 4 compatibility.
                 </p>
                 <div class="mt-8 flex flex-col sm:flex-row gap-3">
                     <a href="{{ route('store.index') }}" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg text-base font-semibold text-white bg-brand-purple hover:bg-brand-blue transition duration-200 shadow-md no-underline">
                         Browse Handset Catalogue
                     </a>
                     <a href="{{ route('store.index', ['sort' => 'match']) }}" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg text-base font-semibold text-brand-blue bg-brand-light hover:bg-gray-200 border border-gray-200 transition duration-200 no-underline">
-                        Filter Top Heuristic Matches
+                        Filter Top Picks
                     </a>
                 </div>
             </div>
@@ -71,7 +71,7 @@
             <div class="flex items-start gap-4 p-4 rounded-xl bg-brand-light/60 border border-gray-100">
                 <div class="px-2.5 py-1.5 rounded-lg bg-purple-100 text-brand-purple font-mono text-xs font-bold shrink-0">[AI]</div>
                 <div>
-                    <h3 class="text-sm font-bold text-brand-dark">Transparent Heuristic Match Score</h3>
+                    <h3 class="text-sm font-bold text-brand-dark">Smart Match Score</h3>
                     <p class="text-xs text-gray-600 mt-1">Weighted for Caribbean IP68 durability and high-contrast sunlight camera optics.</p>
                 </div>
             </div>
@@ -93,24 +93,24 @@
     </div>
 </div>
 
-<!-- Curated for Trinidad & Tobago: Top Heuristic Matches -->
+<!-- Curated for Trinidad & Tobago: Top Picks for You -->
 <div class="bg-brand-light py-14 sm:py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
             <div>
                 <span class="text-xs font-semibold text-brand-purple tracking-wider uppercase">Curated for Trinidad &amp; Tobago</span>
                 <h2 class="mt-1 text-3xl font-extrabold tracking-tight text-brand-dark sm:text-4xl">
-                    Top Heuristic Matches
+                    Top Picks for You
                 </h2>
             </div>
             <a href="{{ route('store.index') }}" class="text-sm font-semibold text-brand-blue hover:text-brand-purple no-underline">
-                View All Boutique Handsets &rarr;
+                View All Products &rarr;
             </a>
         </div>
 
         @if ($featuredProducts->isEmpty())
             <div class="bg-white rounded-xl border border-gray-200 p-10 text-center">
-                <p class="text-gray-600 text-base">No active handsets are available yet. Please seed or add boutique devices in the Admin Panel.</p>
+                <p class="text-gray-600 text-base">No active handsets are available yet. Please seed or add devices in the Admin Panel.</p>
             </div>
         @else
             <div class="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">

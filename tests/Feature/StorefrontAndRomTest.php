@@ -22,7 +22,7 @@ class StorefrontAndRomTest extends TestCase
         $response->assertSee('Island Match Score');
         $response->assertSee('TT$');
         $response->assertSee('Curated for Trinidad');
-        $response->assertSee('Top Heuristic Matches');
+        $response->assertSee('Top Picks for You');
     }
 
     public function test_store_catalogue_displays_seeded_handsets_and_hardware_specs(): void

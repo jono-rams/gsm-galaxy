@@ -13,7 +13,7 @@ class ProductController extends Controller
     use PhpFlasher;
 
     /**
-     * Display the boutique handset catalogue with multi-attribute filtering and sorting.
+     * Display the smartphone catalogue with multi-attribute filtering and sorting.
      */
     public function index(Request $request): View
     {

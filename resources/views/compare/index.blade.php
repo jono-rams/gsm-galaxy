@@ -15,13 +15,13 @@
                     Smartphone Comparison ({{ $products->count() }}/{{ $maxDevices }})
                 </h1>
                 <p class="text-sm text-gray-500 mt-1">
-                    Compare up to {{ $maxDevices }} boutique handsets across Caribbean durability, camera optics, display refresh rate, and Digicel/Bmobile AWS Band 4 ROM support.
+                    Compare up to {{ $maxDevices }} smartphones across Caribbean durability, camera optics, display refresh rate, and Digicel/Bmobile AWS Band 4 ROM support.
                 </p>
             </div>
 
             <div class="flex flex-wrap items-center gap-3">
                 <a href="{{ route('store.index') }}" class="px-4 py-2.5 rounded-lg bg-brand-blue hover:bg-brand-purple text-white text-sm font-semibold transition no-underline shadow-sm">
-                    Browse Boutique Store
+                    Browse Products
                 </a>
 
                 @if ($products->isNotEmpty())
@@ -53,7 +53,7 @@
             </div>
         @elseif ($products->count() === 1)
             <div class="mb-6 bg-blue-50 border border-blue-200 text-brand-blue rounded-xl px-4 py-3 text-sm font-medium">
-                Add at least <strong>1 more smartphone</strong> below (or from the Boutique Store) to unlock side-by-side winning attribute highlights and earn <strong>+30 XP</strong>.
+                Add at least <strong>1 more smartphone</strong> below (or from Products) to unlock side-by-side winning attribute highlights and earn <strong>+30 XP</strong>.
             </div>
         @endif
 
@@ -63,10 +63,10 @@
                 <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-brand-purple uppercase tracking-wider">No Devices Selected</span>
                 <h2 class="text-2xl font-extrabold text-brand-dark mt-3">Your Comparison List Is Empty</h2>
                 <p class="text-sm text-gray-500 mt-2 max-w-lg mx-auto">
-                    Select up to 3 boutique smartphones from our Trinidad &amp; Tobago catalogue to compare Match Relevance Scores, TTD pricing, IP ratings, camera OIS, and Regional ROM compatibility side by side.
+                    Select up to 3 smartphones from our Trinidad &amp; Tobago catalogue to compare Smart Match Scores, TTD pricing, IP ratings, camera OIS, and Regional ROM compatibility side by side.
                 </p>
                 <a href="{{ route('store.index') }}" class="inline-flex items-center mt-6 px-6 py-3 rounded-lg bg-brand-purple hover:bg-brand-blue text-white text-sm font-semibold transition shadow-sm no-underline">
-                    Explore Boutique Catalogue &rarr;
+                    Explore Products &rarr;
                 </a>
             </div>
         @else
@@ -381,35 +381,80 @@
             </div>
         @endif
 
-        <!-- Quick-Add Handsets (when fewer than 3 devices selected) -->
-        @if ($products->count() < $maxDevices && $suggestedProducts->isNotEmpty())
-            <div>
-                <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-lg font-extrabold text-brand-dark">Quick-Add Boutique Handsets to Compare</h2>
-                    <a href="{{ route('store.index') }}" class="text-xs font-semibold text-brand-blue hover:text-brand-purple no-underline">View Full Catalogue &rarr;</a>
+        <!-- Search & Quick-Add Handsets (when fewer than 3 devices selected) -->
+        @if ($products->count() < $maxDevices)
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-brand-dark">Search &amp; Add Smartphones to Compare</h2>
+                        <p class="text-xs text-gray-500 mt-0.5">
+                            Search by brand, model, or chipset to quickly add another smartphone directly into your comparison.
+                        </p>
+                    </div>
+                    <a href="{{ route('store.index') }}" class="text-xs font-semibold text-brand-blue hover:text-brand-purple no-underline shrink-0">View Full Catalogue &rarr;</a>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                    @foreach ($suggestedProducts as $suggested)
-                        <div class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-between gap-2 mb-2">
-                                    <span class="text-xs font-semibold uppercase text-brand-accent">{{ $suggested->brand_name }}</span>
-                                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-brand-purple text-white">{{ $suggested->getMatchScore() }}% Match</span>
-                                </div>
-                                <h3 class="text-sm font-bold text-brand-dark">{{ $suggested->model_name ?? $suggested->title }}</h3>
-                                <p class="text-[11px] font-mono text-gray-500 mt-1">{{ $suggested->ip_rating }} &bull; {{ $suggested->display_refresh_hz }}Hz &bull; {{ $suggested->battery_mah }}mAh</p>
-                                <p class="text-base font-extrabold text-brand-dark mt-2">TT${{ number_format($suggested->getPrice(), 2) }}</p>
-                            </div>
 
-                            <form action="{{ route('compare.add', $suggested->id) }}" method="POST" class="mt-3">
-                                @csrf
-                                <button type="submit" class="w-full py-2 px-3 rounded-lg bg-brand-light hover:bg-brand-purple hover:text-white text-brand-dark border border-gray-200 text-xs font-semibold transition">
-                                    + Add to Compare
-                                </button>
-                            </form>
-                        </div>
-                    @endforeach
-                </div>
+                <form action="{{ route('compare.index') }}" method="GET" class="mb-6 flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-1">
+                        <label for="compare-search" class="sr-only">Search smartphones to compare</label>
+                        <input
+                            type="text"
+                            id="compare-search"
+                            name="search"
+                            value="{{ $search }}"
+                            placeholder="Search by brand, model, or chipset (e.g. Xiaomi, Vivo, Snapdragon, Nothing)..."
+                            class="w-full rounded-lg border-gray-300 text-sm focus:border-brand-purple focus:ring-brand-purple"
+                        >
+                    </div>
+                    <button type="submit" class="px-5 py-2.5 rounded-lg bg-brand-purple hover:bg-brand-blue text-white text-sm font-semibold transition shadow-sm shrink-0">
+                        Search Handsets
+                    </button>
+                    @if ($search !== '')
+                        <a href="{{ route('compare.index') }}" class="px-4 py-2.5 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 text-sm font-semibold text-center transition no-underline shrink-0">
+                            Clear Search
+                        </a>
+                    @endif
+                </form>
+
+                @if ($suggestedProducts->isEmpty())
+                    <div class="rounded-xl border border-dashed border-gray-300 bg-brand-light/40 p-8 text-center">
+                        <p class="text-sm font-semibold text-brand-dark">
+                            No available smartphones matched &ldquo;{{ $search }}&rdquo;.
+                        </p>
+                        <p class="text-xs text-gray-500 mt-1">
+                            Try searching another brand or chipset, or clear your search to see top matches.
+                        </p>
+                        @if ($search !== '')
+                            <a href="{{ route('compare.index') }}" class="inline-flex items-center mt-4 px-4 py-2 rounded-lg bg-brand-blue hover:bg-brand-purple text-white text-xs font-semibold transition no-underline">
+                                Clear Search
+                            </a>
+                        @endif
+                    </div>
+                @else
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        @foreach ($suggestedProducts as $suggested)
+                            <div class="bg-brand-light/30 rounded-xl border border-gray-200 p-4 shadow-sm flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-2">
+                                        <span class="text-xs font-semibold uppercase text-brand-accent">{{ $suggested->brand_name }}</span>
+                                        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-brand-purple text-white">{{ $suggested->getMatchScore() }}% Match</span>
+                                    </div>
+                                    <h3 class="text-sm font-bold text-brand-dark">{{ $suggested->model_name ?? $suggested->title }}</h3>
+                                    <p class="text-[11px] font-mono text-gray-500 mt-1">{{ $suggested->chipset }}</p>
+                                    <p class="text-[11px] font-mono text-gray-500 mt-0.5">{{ $suggested->ip_rating }} &bull; {{ $suggested->display_refresh_hz }}Hz &bull; {{ $suggested->battery_mah }}mAh</p>
+                                    <p class="text-base font-extrabold text-brand-dark mt-2">TT${{ number_format($suggested->getPrice(), 2) }}</p>
+                                </div>
+
+                                <form action="{{ route('compare.add', $suggested->id) }}" method="POST" class="mt-3">
+                                    @csrf
+                                    <button type="submit" class="w-full py-2 px-3 rounded-lg bg-white hover:bg-brand-purple hover:text-white text-brand-dark border border-gray-200 text-xs font-semibold transition">
+                                        + Add to Compare
+                                    </button>
+                                </form>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
             </div>
         @endif
     </div>

@@ -15,7 +15,7 @@
     <div id="app" class="flex-grow flex flex-col">
         <!-- Announcement Bar -->
         <div class="bg-brand-dark text-gray-200 text-xs py-2 px-4 text-center tracking-wider font-medium">
-            TRINIDAD &amp; TOBAGO BOUTIQUE SMARTPHONE ECOSYSTEM &bull; VERIFIED GLOBAL &amp; EEA ROMS &bull; AWS BAND 4 READY
+            TRINIDAD &amp; TOBAGO SMARTPHONE ECOSYSTEM &bull; VERIFIED GLOBAL &amp; EEA ROMS &bull; AWS BAND 4 READY
         </div>
 
         <!-- Top Navigation -->
@@ -38,7 +38,7 @@
                                 Home
                             </a>
                             <a href="{{ route('store.index') }}" class="px-3 py-2 rounded-md text-sm font-medium no-underline transition {{ request()->routeIs('store.*', 'shop.*') ? 'bg-white/20 text-white font-semibold' : 'text-gray-100 hover:bg-white/10 hover:text-white' }}">
-                                Boutique Store
+                                Products
                             </a>
                             <a href="{{ route('compare.index') }}" class="px-3 py-2 rounded-md text-sm font-medium no-underline transition inline-flex items-center gap-1.5 {{ request()->routeIs('compare.*') ? 'bg-white/20 text-white font-semibold' : 'text-gray-100 hover:bg-white/10 hover:text-white' }}">
                                 <span>Compare Specs</span>
@@ -148,7 +148,7 @@
                         <input type="text" name="search" value="{{ request('search') }}" placeholder="Search Xiaomi, Vivo, Nothing, Sony..." class="w-full px-3 py-2 rounded-md border-none text-sm text-gray-800">
                     </form>
                     <a href="{{ route('home') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">Home</a>
-                    <a href="{{ route('store.index') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">Boutique Store</a>
+                    <a href="{{ route('store.index') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">Products</a>
                     <a href="{{ route('compare.index') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">Compare Specs ({{ $compareCount }})</a>
                     <a href="{{ route('contact.index') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">Contact Us</a>
                     <a href="{{ route('cart.index') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">Cart ({{ $cartCount }})</a>
@@ -215,12 +215,12 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div>
                     <h3 class="text-xl font-bold text-white mb-4">GSM Galaxy</h3>
-                    <p class="text-gray-400">Trinidad &amp; Tobago's intelligent boutique smartphone ecosystem. Verified Global/EEA/CN ROMs, AWS Band 4 checks, and transparent heuristic scoring.</p>
+                    <p class="text-gray-400">Trinidad &amp; Tobago's intelligent smartphone ecosystem. Verified Global/EEA/CN ROMs, AWS Band 4 checks, and smart match scoring.</p>
                 </div>
                 <div>
                     <h4 class="text-white font-semibold mb-4 uppercase tracking-wider">Quick Links</h4>
                     <ul class="space-y-2">
-                        <li><a href="{{ route('store.index') }}" class="hover:text-white transition no-underline">Boutique Store</a></li>
+                        <li><a href="{{ route('store.index') }}" class="hover:text-white transition no-underline">Products</a></li>
                         <li><a href="{{ route('compare.index') }}" class="hover:text-white transition no-underline">Side-by-Side Comparison</a></li>
                         <li><a href="{{ route('store.index', ['ip_rating' => 'IP68']) }}" class="hover:text-white transition no-underline">IP68 Island-Durable Phones</a></li>
                         <li><a href="{{ route('contact.index') }}" class="hover:text-white transition no-underline">Contact Support</a></li>
@@ -228,7 +228,7 @@
                 </div>
                 <div>
                     <h4 class="text-white font-semibold mb-4 uppercase tracking-wider">Newsletter</h4>
-                    <p class="text-gray-400 mb-2">Subscribe to get special offers and boutique ROM updates.</p>
+                    <p class="text-gray-400 mb-2">Subscribe to get special offers and regional ROM updates.</p>
                     <div class="flex">
                         <input type="email" placeholder="Email address" class="px-3 py-2 w-full rounded-l-md border-none text-gray-900 focus:ring-brand-accent">
                         <button type="button" class="bg-brand-accent text-white px-4 py-2 rounded-r-md hover:bg-blue-600 transition">Subscribe</button>

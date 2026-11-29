@@ -6,12 +6,12 @@
         <!-- Store Header & Sort -->
         <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-                <span class="text-xs font-semibold uppercase tracking-wider text-brand-purple">Boutique Smartphone Catalogue</span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-brand-purple">Smartphone Catalogue</span>
                 <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-dark mt-1">
                     Verified Regional Devices ({{ $products->count() }})
                 </h1>
                 <p class="text-sm text-gray-500 mt-1">
-                    Sorted dynamically with Island-Context Heuristic Relevance and local Trinidad &amp; Tobago LTE/5G band verification.
+                    Sorted dynamically by smart match score and local Trinidad &amp; Tobago LTE/5G band verification.
                 </p>
             </div>
 
@@ -54,7 +54,7 @@
 
                     <!-- Brand -->
                     <div>
-                        <label for="brand" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Boutique Brand</label>
+                        <label for="brand" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Brand</label>
                         <select name="brand" id="brand" class="w-full rounded-lg border-gray-300 text-sm focus:border-brand-purple focus:ring-brand-purple">
                             <option value="">All Brands</option>
                             @foreach ($brands as $brandName)
@@ -96,22 +96,25 @@
 
                     <!-- Display Refresh Rate -->
                     <div>
-                        <label for="refresh_hz" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Display Refresh Rate</label>
+                        <label for="refresh_hz" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Refresh Rate</label>
                         <select name="refresh_hz" id="refresh_hz" class="w-full rounded-lg border-gray-300 text-sm focus:border-brand-purple focus:ring-brand-purple">
                             <option value="">Any Refresh Rate</option>
-                            <option value="120" @selected(request('refresh_hz') == '120')>120Hz+ AMOLED</option>
-                            <option value="144" @selected(request('refresh_hz') == '144')>144Hz+ Esports</option>
+                            <option value="60" @selected(request('refresh_hz') == '60')>60Hz+</option>
+                            <option value="120" @selected(request('refresh_hz') == '120')>120Hz+</option>
+                            <option value="144" @selected(request('refresh_hz') == '144')>144Hz+</option>
+                            <option value="165" @selected(request('refresh_hz') == '165')>165Hz</option>
                         </select>
                     </div>
 
-                    <!-- Ingress Protection -->
+                    <!-- IP Rating -->
                     <div>
-                        <label for="ip_rating" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Ingress Protection</label>
+                        <label for="ip_rating" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">IP Rating</label>
                         <select name="ip_rating" id="ip_rating" class="w-full rounded-lg border-gray-300 text-sm focus:border-brand-purple focus:ring-brand-purple">
                             <option value="">Any IP Rating</option>
-                            <option value="IP68" @selected(strtoupper((string) request('ip_rating')) === 'IP68')>IP68 Island Waterproof</option>
-                            <option value="IP65" @selected(strtoupper((string) request('ip_rating')) === 'IP65')>IP65 Splash Resistant</option>
-                            <option value="IP54" @selected(strtoupper((string) request('ip_rating')) === 'IP54')>IP54 Dust &amp; Rain</option>
+                            <option value="IP68" @selected(strtoupper((string) request('ip_rating')) === 'IP68')>IP68</option>
+                            <option value="IP67" @selected(strtoupper((string) request('ip_rating')) === 'IP67')>IP67</option>
+                            <option value="IP65" @selected(strtoupper((string) request('ip_rating')) === 'IP65')>IP65</option>
+                            <option value="IP54" @selected(strtoupper((string) request('ip_rating')) === 'IP54')>IP54</option>
                         </select>
                     </div>
 
@@ -150,7 +153,7 @@
                     <div class="bg-white rounded-xl border border-gray-200 p-12 text-center shadow-sm">
                         <h3 class="text-xl font-bold text-brand-dark">No Matching Smartphones Found</h3>
                         <p class="text-sm text-gray-500 mt-2 max-w-md mx-auto">
-                            None of the boutique handsets in our inventory match your exact hardware and TTD price combination.
+                            None of the smartphones in our inventory match your exact hardware and TTD price combination.
                         </p>
                         <a href="{{ route('store.index') }}" class="inline-flex items-center mt-6 px-5 py-2.5 rounded-lg bg-brand-blue hover:bg-brand-purple text-white text-sm font-semibold transition no-underline">
                             Reset Filters

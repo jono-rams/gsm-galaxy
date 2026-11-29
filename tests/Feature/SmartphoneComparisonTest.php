@@ -22,7 +22,7 @@ class SmartphoneComparisonTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('Smartphone Comparison (0/3)');
         $response->assertSee('Your Comparison List Is Empty');
-        $response->assertSee('Quick-Add Boutique Handsets to Compare');
+        $response->assertSee('Search &amp; Add Smartphones to Compare', false);
     }
 
     public function test_user_can_add_up_to_three_devices_and_fourth_or_duplicate_is_blocked(): void
@@ -34,25 +34,27 @@ class SmartphoneComparisonTest extends TestCase
 
         $this->from(route('store.index'))
             ->post(route('compare.add', $products[0]->id))
-            ->assertRedirect(route('store.index'))
+            ->assertRedirect(route('compare.index'))
             ->assertSessionHas('alert_success');
 
         $this->from(route('store.index'))
             ->post(route('compare.add', $products[0]->id))
-            ->assertRedirect(route('store.index'))
+            ->assertRedirect(route('compare.index'))
             ->assertSessionHas('alert_warning');
 
         $this->from(route('store.index'))
             ->post(route('compare.add', $products[1]->id))
+            ->assertRedirect(route('compare.index'))
             ->assertSessionHas('alert_success');
 
         $this->from(route('store.index'))
             ->post(route('compare.add', $products[2]->id))
+            ->assertRedirect(route('compare.index'))
             ->assertSessionHas('alert_success');
 
         $this->from(route('store.index'))
             ->post(route('compare.add', $products[3]->id))
-            ->assertRedirect(route('store.index'))
+            ->assertRedirect(route('compare.index'))
             ->assertSessionHas('alert_warning', 'You can compare up to 3 smartphones at a time. Remove a device before adding another.');
 
         $this->assertSame(
@@ -142,6 +144,28 @@ class SmartphoneComparisonTest extends TestCase
         $user->refresh();
         $this->assertSame(260, $user->xp_points);
         $this->assertSame(1, XpLog::where('user_id', $user->id)->where('action_type', 'comparison_completed')->count());
+    }
+
+    public function test_compare_page_search_filters_available_handsets_and_excludes_selected(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $vivoV30 = Product::where('model_name', 'Vivo V30 Pro 5G')->firstOrFail();
+
+        $searchResponse = $this->withoutVite()
+            ->withSession(['compare_ids' => [$vivoV30->id]])
+            ->get(route('compare.index', ['search' => 'Vivo']));
+
+        $searchResponse->assertStatus(200);
+        $searchResponse->assertSee('Vivo X100 Pro (512GB)');
+        $searchResponse->assertDontSee('Sony Xperia 10 VI');
+
+        $emptySearch = $this->withoutVite()
+            ->get(route('compare.index', ['search' => 'NonExistentBrand999']));
+
+        $emptySearch->assertStatus(200);
+        $emptySearch->assertSee('No available smartphones matched');
+        $emptySearch->assertSee('Clear Search');
     }
 
     public function test_adding_nonexistent_handset_returns_404(): void

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
@@ -52,7 +53,7 @@ class CompareController extends Controller
                 $user->awardXp(
                     self::COMPARISON_XP,
                     'comparison_completed',
-                    'Compared boutique smartphones side by side'
+                    'Compared smartphones side by side'
                 );
                 $request->session()->put('xp_awarded.comparison_completed', true);
                 $xpJustAwarded = self::COMPARISON_XP;
@@ -63,13 +64,26 @@ class CompareController extends Controller
             && $user->xpLogs()->where('action_type', 'comparison_completed')->exists();
 
         $best = $this->computeBestAttributes($products);
+        $search = trim((string) $request->input('search', ''));
 
-        $suggestedProducts = Product::with('firmwareVariants')
+        $suggestedQuery = Product::with('firmwareVariants')
             ->where('status', 'active')
-            ->when($compareIds !== [], fn ($query) => $query->whereNotIn('id', $compareIds))
+            ->when($compareIds !== [], fn (Builder $query) => $query->whereNotIn('id', $compareIds));
+
+        if ($search !== '') {
+            $suggestedQuery->where(function (Builder $query) use ($search): void {
+                $query->where('brand_name', 'like', "%{$search}%")
+                    ->orWhere('model_name', 'like', "%{$search}%")
+                    ->orWhere('title', 'like', "%{$search}%")
+                    ->orWhere('chipset', 'like', "%{$search}%")
+                    ->orWhere('short_description', 'like', "%{$search}%");
+            });
+        }
+
+        $suggestedProducts = $suggestedQuery
             ->get()
             ->sortByDesc(fn (Product $product): int => $product->getMatchScore())
-            ->take(4)
+            ->take($search !== '' ? 8 : 4)
             ->values();
 
         return view('compare.index', [
@@ -77,6 +91,7 @@ class CompareController extends Controller
             'best' => $best,
             'maxDevices' => self::MAX_DEVICES,
             'suggestedProducts' => $suggestedProducts,
+            'search' => $search,
             'xpJustAwarded' => $xpJustAwarded,
             'hasTechEnthusiastBadge' => $hasTechEnthusiastBadge,
         ]);
@@ -92,17 +107,17 @@ class CompareController extends Controller
         $label = $product->model_name ?? $product->title;
 
         if (in_array($product->id, $compareIds, true)) {
-            return redirect()->back()->with('alert_warning', "{$label} is already in your comparison list.");
+            return redirect()->route('compare.index')->with('alert_warning', "{$label} is already in your comparison list.");
         }
 
         if (count($compareIds) >= self::MAX_DEVICES) {
-            return redirect()->back()->with('alert_warning', 'You can compare up to 3 smartphones at a time. Remove a device before adding another.');
+            return redirect()->route('compare.index')->with('alert_warning', 'You can compare up to 3 smartphones at a time. Remove a device before adding another.');
         }
 
         $compareIds[] = $product->id;
         $request->session()->put(self::SESSION_KEY, $compareIds);
 
-        return redirect()->back()->with('alert_success', "{$label} added to your comparison list (".count($compareIds).'/'.self::MAX_DEVICES.').');
+        return redirect()->route('compare.index')->with('alert_success', "{$label} added to your comparison list (".count($compareIds).'/'.self::MAX_DEVICES.').');
     }
 
     /**
