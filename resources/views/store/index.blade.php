@@ -208,14 +208,32 @@
                                         </div>
                                     </div>
 
-                                    <div class="mt-5 pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
-                                        <div>
-                                            <span class="block text-[11px] text-gray-400 uppercase">Starting at</span>
-                                            <span class="text-xl font-extrabold text-brand-dark">TT${{ number_format($product->getPrice(), 2) }}</span>
+                                    <div class="mt-5 pt-3 border-t border-gray-100 flex flex-col gap-2">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <div>
+                                                <span class="block text-[11px] text-gray-400 uppercase">Starting at</span>
+                                                <span class="text-xl font-extrabold text-brand-dark">TT${{ number_format($product->getPrice(), 2) }}</span>
+                                            </div>
+                                            <a href="{{ route('store.details', $product->id) }}" class="px-3.5 py-2 rounded-lg bg-brand-blue hover:bg-brand-purple text-white text-xs font-semibold transition no-underline">
+                                                View Specs &amp; ROMs
+                                            </a>
                                         </div>
-                                        <a href="{{ route('store.details', $product->id) }}" class="px-3.5 py-2 rounded-lg bg-brand-blue hover:bg-brand-purple text-white text-xs font-semibold transition no-underline">
-                                            View Specs &amp; ROMs
-                                        </a>
+
+                                        @php
+                                            $inCompare = in_array($product->id, (array) session('compare_ids', []), true);
+                                        @endphp
+                                        @if ($inCompare)
+                                            <a href="{{ route('compare.index') }}" class="w-full text-center py-1.5 px-3 rounded-lg bg-purple-50 text-brand-purple border border-purple-200 text-xs font-semibold hover:bg-purple-100 transition no-underline">
+                                                In Comparison &bull; View
+                                            </a>
+                                        @else
+                                            <form action="{{ route('compare.add', $product->id) }}" method="POST">
+                                                @csrf
+                                                <button type="submit" class="w-full py-1.5 px-3 rounded-lg bg-brand-light hover:bg-gray-200 text-gray-700 border border-gray-200 text-xs font-semibold transition">
+                                                    + Add to Compare
+                                                </button>
+                                            </form>
+                                        @endif
                                     </div>
                                 </div>
                             </div>

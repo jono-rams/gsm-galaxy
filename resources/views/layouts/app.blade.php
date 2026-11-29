@@ -30,12 +30,21 @@
                             {{ config('app.name', 'GSM Galaxy') }}
                         </a>
 
+                        @php
+                            $compareCount = count((array) session('compare_ids', []));
+                        @endphp
                         <div class="hidden lg:flex items-center gap-1">
                             <a href="{{ route('home') }}" class="px-3 py-2 rounded-md text-sm font-medium no-underline transition {{ request()->routeIs('home', 'home.index') ? 'bg-white/20 text-white font-semibold' : 'text-gray-100 hover:bg-white/10 hover:text-white' }}">
                                 Home
                             </a>
                             <a href="{{ route('store.index') }}" class="px-3 py-2 rounded-md text-sm font-medium no-underline transition {{ request()->routeIs('store.*', 'shop.*') ? 'bg-white/20 text-white font-semibold' : 'text-gray-100 hover:bg-white/10 hover:text-white' }}">
                                 Boutique Store
+                            </a>
+                            <a href="{{ route('compare.index') }}" class="px-3 py-2 rounded-md text-sm font-medium no-underline transition inline-flex items-center gap-1.5 {{ request()->routeIs('compare.*') ? 'bg-white/20 text-white font-semibold' : 'text-gray-100 hover:bg-white/10 hover:text-white' }}">
+                                <span>Compare Specs</span>
+                                @if ($compareCount > 0)
+                                    <span class="px-1.5 py-0.5 text-[11px] font-bold leading-none rounded-full bg-white text-brand-purple">{{ $compareCount }}</span>
+                                @endif
                             </a>
                             <a href="{{ route('contact.index') }}" class="px-3 py-2 rounded-md text-sm font-medium no-underline transition {{ request()->routeIs('contact.*') ? 'bg-white/20 text-white font-semibold' : 'text-gray-100 hover:bg-white/10 hover:text-white' }}">
                                 Contact Us
@@ -140,6 +149,7 @@
                     </form>
                     <a href="{{ route('home') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">Home</a>
                     <a href="{{ route('store.index') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">Boutique Store</a>
+                    <a href="{{ route('compare.index') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">Compare Specs ({{ $compareCount }})</a>
                     <a href="{{ route('contact.index') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">Contact Us</a>
                     <a href="{{ route('cart.index') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">Cart ({{ $cartCount }})</a>
                     @guest
@@ -172,21 +182,26 @@
         </nav>
 
         <!-- Global Flash Alerts -->
-        @if (session('success') || session('error') || session('warning'))
+        @php
+            $flashSuccess = session('alert_success') ?? session('success');
+            $flashWarning = session('alert_warning') ?? session('warning');
+            $flashError = session('alert_error') ?? session('error');
+        @endphp
+        @if ($flashSuccess || $flashError || $flashWarning)
             <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 mt-4 space-y-2">
-                @if (session('success'))
+                @if ($flashSuccess)
                     <div class="bg-green-50 border border-green-300 text-green-800 px-4 py-3 rounded-lg shadow-sm text-sm font-medium" role="alert">
-                        {{ session('success') }}
+                        {{ $flashSuccess }}
                     </div>
                 @endif
-                @if (session('warning'))
+                @if ($flashWarning)
                     <div class="bg-amber-50 border border-amber-300 text-amber-800 px-4 py-3 rounded-lg shadow-sm text-sm font-medium" role="alert">
-                        {{ session('warning') }}
+                        {{ $flashWarning }}
                     </div>
                 @endif
-                @if (session('error'))
+                @if ($flashError)
                     <div class="bg-red-50 border border-red-300 text-red-800 px-4 py-3 rounded-lg shadow-sm text-sm font-medium" role="alert">
-                        {{ session('error') }}
+                        {{ $flashError }}
                     </div>
                 @endif
             </div>
@@ -206,6 +221,7 @@
                     <h4 class="text-white font-semibold mb-4 uppercase tracking-wider">Quick Links</h4>
                     <ul class="space-y-2">
                         <li><a href="{{ route('store.index') }}" class="hover:text-white transition no-underline">Boutique Store</a></li>
+                        <li><a href="{{ route('compare.index') }}" class="hover:text-white transition no-underline">Side-by-Side Comparison</a></li>
                         <li><a href="{{ route('store.index', ['ip_rating' => 'IP68']) }}" class="hover:text-white transition no-underline">IP68 Island-Durable Phones</a></li>
                         <li><a href="{{ route('contact.index') }}" class="hover:text-white transition no-underline">Contact Support</a></li>
                     </ul>

@@ -4,6 +4,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CheckoutPaymentController;
 use App\Http\Controllers\CheckoutSuccessController;
+use App\Http\Controllers\CompareController;
 use App\Http\Controllers\DetailController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Auth;
@@ -20,6 +21,11 @@ Route::get('/shop', [ProductController::class, 'index'])->name('shop.index');
 
 Route::get('/details/{id}', [DetailController::class, 'index'])->name('store.details');
 Route::get('/shop/details/{id}', [DetailController::class, 'index'])->name('shop.details');
+
+Route::get('/compare', [CompareController::class, 'index'])->name('compare.index');
+Route::post('/compare/add/{id}', [CompareController::class, 'add'])->name('compare.add');
+Route::delete('/compare/remove/{id}', [CompareController::class, 'remove'])->name('compare.remove');
+Route::post('/compare/clear', [CompareController::class, 'clear'])->name('compare.clear');
 
 Route::get('/contact', [App\Http\Controllers\ContactController::class, 'index'])->name('contact.index');
 Route::post('/contact', [App\Http\Controllers\ContactController::class, 'store'])->name('contact.store');

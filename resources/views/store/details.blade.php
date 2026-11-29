@@ -163,11 +163,27 @@
                             </button>
                         </div>
                     </form>
+
+                    <!-- Add to Comparison Action (CF04) -->
+                    <div class="mt-3">
+                        @if (in_array($product->id, (array) session('compare_ids', []), true))
+                            <a href="{{ route('compare.index') }}" class="inline-flex items-center justify-center w-full py-2.5 px-4 rounded-lg bg-purple-50 hover:bg-purple-100 text-brand-purple border border-purple-200 text-xs font-semibold transition no-underline">
+                                Added to Comparison &bull; Open Side-by-Side Comparison &rarr;
+                            </a>
+                        @else
+                            <form action="{{ route('compare.add', $product->id) }}" method="POST">
+                                @csrf
+                                <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-brand-light hover:bg-gray-200 text-brand-dark border border-gray-200 text-xs font-semibold transition">
+                                    + Add to Side-by-Side Comparison
+                                </button>
+                            </form>
+                        @endif
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- Full Technical Specification Matrix (CF02) -->
+        <!-- Full Technical Specifications (CF02) -->
         <div class="mt-8 bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-8">
             <h2 class="text-xl font-extrabold text-brand-dark mb-4">Full Hardware &amp; Compatibility Specification</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">

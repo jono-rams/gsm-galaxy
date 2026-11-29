@@ -119,4 +119,37 @@ class User extends Authenticatable implements FilamentUser
             default => 0,
         };
     }
+
+    /**
+     * Resolve the VIP tier name for a given cumulative XP total.
+     */
+    public static function resolveVipTier(int $xpPoints): string
+    {
+        if ($xpPoints >= 600) {
+            return 'Gold';
+        }
+
+        if ($xpPoints >= 250) {
+            return 'Silver';
+        }
+
+        return 'Bronze';
+    }
+
+    /**
+     * Award XP to this user, persist an XpLog entry, and promote VIP tier if thresholds are met.
+     */
+    public function awardXp(int $amount, string $actionType, string $description): XpLog
+    {
+        $newTotal = (int) ($this->xp_points ?? 0) + max(0, $amount);
+        $this->xp_points = $newTotal;
+        $this->vip_tier = self::resolveVipTier($newTotal);
+        $this->save();
+
+        return $this->xpLogs()->create([
+            'action_type' => $actionType,
+            'xp_awarded' => max(0, $amount),
+            'description' => $description,
+        ]);
+    }
 }
