@@ -8,6 +8,7 @@ use App\Http\Controllers\CompareController;
 use App\Http\Controllers\DetailController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\WizardController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -27,6 +28,10 @@ Route::get('/compare', [CompareController::class, 'index'])->name('compare.index
 Route::post('/compare/add/{id}', [CompareController::class, 'add'])->name('compare.add');
 Route::delete('/compare/remove/{id}', [CompareController::class, 'remove'])->name('compare.remove');
 Route::post('/compare/clear', [CompareController::class, 'clear'])->name('compare.clear');
+
+Route::get('/wizard', [WizardController::class, 'index'])->name('wizard.index');
+Route::post('/wizard/recommend', [WizardController::class, 'recommend'])->name('wizard.recommend');
+Route::post('/wizard/reset', [WizardController::class, 'reset'])->name('wizard.reset');
 
 Route::get('/contact', [App\Http\Controllers\ContactController::class, 'index'])->name('contact.index');
 Route::post('/contact', [App\Http\Controllers\ContactController::class, 'store'])->name('contact.store');

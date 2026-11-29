@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use App\Services\HeuristicScoringService;
 use App\Traits\PhpFlasher;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
@@ -12,11 +13,16 @@ class ProductController extends Controller
 {
     use PhpFlasher;
 
+    public function __construct(public HeuristicScoringService $scoringService) {}
+
     /**
      * Display the smartphone catalogue with multi-attribute filtering and sorting.
      */
     public function index(Request $request): View
     {
+        $this->scoringService->recordFilterInteraction($request);
+        $scoringContext = $this->scoringService->resolveContext($request);
+
         $query = Product::with('firmwareVariants')->where('status', 'active');
 
         if ($request->filled('search')) {
@@ -107,11 +113,16 @@ class ProductController extends Controller
         $sort = (string) $request->input('sort', 'match');
         $products = $query->get();
 
+        $matchMap = [];
+        foreach ($products as $product) {
+            $matchMap[$product->id] = $this->scoringService->scoreProduct($product, $scoringContext);
+        }
+
         $products = match ($sort) {
             'price_asc' => $products->sortBy(fn (Product $product): float => $product->getPrice())->values(),
             'price_desc' => $products->sortByDesc(fn (Product $product): float => $product->getPrice())->values(),
             'newest' => $products->sortByDesc('created_at')->values(),
-            default => $products->sortByDesc(fn (Product $product): int => $product->getMatchScore())->values(),
+            default => $products->sortByDesc(fn (Product $product): int => $matchMap[$product->id]['score'])->values(),
         };
 
         $brands = Product::where('status', 'active')
@@ -120,6 +131,6 @@ class ProductController extends Controller
             ->orderBy('brand_name')
             ->pluck('brand_name');
 
-        return view('store.index', compact('products', 'brands', 'sort'));
+        return view('store.index', compact('products', 'brands', 'sort', 'matchMap', 'scoringContext'));
     }
 }

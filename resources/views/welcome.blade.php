@@ -16,24 +16,27 @@
                     Discover flagship killers from Xiaomi, Vivo, Nothing, and Sony. Scored dynamically for Caribbean IP68 durability, high-contrast camera optics, and local Digicel/Bmobile AWS Band 4 compatibility.
                 </p>
                 <div class="mt-8 flex flex-col sm:flex-row gap-3">
-                    <a href="{{ route('store.index') }}" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg text-base font-semibold text-white bg-brand-purple hover:bg-brand-blue transition duration-200 shadow-md no-underline">
-                        Browse Handset Catalogue
+                    <a href="{{ route('wizard.index') }}" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg text-base font-semibold text-white bg-brand-purple hover:bg-brand-blue transition duration-200 shadow-md no-underline">
+                        Launch AI Discovery Wizard
                     </a>
-                    <a href="{{ route('store.index', ['sort' => 'match']) }}" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg text-base font-semibold text-brand-blue bg-brand-light hover:bg-gray-200 border border-gray-200 transition duration-200 no-underline">
-                        Filter Top Picks
+                    <a href="{{ route('store.index') }}" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg text-base font-semibold text-brand-blue bg-brand-light hover:bg-gray-200 border border-gray-200 transition duration-200 no-underline">
+                        Browse Handset Catalogue
                     </a>
                 </div>
             </div>
 
             <div class="lg:col-span-5">
                 @if ($heroProduct)
+                    @php
+                        $heroMatch = $matchMap[$heroProduct->id] ?? ['score' => $heroProduct->getMatchScore(), 'reason' => $heroProduct->getMatchSummary()];
+                    @endphp
                     <div class="bg-gradient-to-br from-brand-light to-white rounded-2xl border border-gray-200 shadow-lg p-6 relative overflow-hidden">
                         <div class="flex items-center justify-between gap-2 mb-4">
                             <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-100 text-brand-blue">
                                 {{ $heroProduct->getPrimaryRomLabel() }} &bull; {{ $heroProduct->supportsBand4() ? 'Band 4 Ready' : 'Check Bands' }}
                             </span>
                             <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-brand-purple text-white shadow-sm">
-                                {{ $heroProduct->getMatchScore() }}% Island Match Score
+                                {{ $heroMatch['score'] }}% Island Match Score
                             </span>
                         </div>
                         <div class="h-64 bg-white rounded-xl flex items-center justify-center p-4 border border-gray-100">
@@ -42,7 +45,7 @@
                         <div class="mt-5">
                             <div class="text-xs font-semibold uppercase tracking-wider text-brand-accent">{{ $heroProduct->brand_name }}</div>
                             <h2 class="text-xl font-bold text-brand-dark mt-0.5">{{ $heroProduct->model_name ?? $heroProduct->title }}</h2>
-                            <p class="text-xs font-mono text-gray-600 mt-1.5">{{ $heroProduct->getMatchSummary() }}</p>
+                            <p class="text-xs font-mono text-gray-600 mt-1.5">{{ $heroMatch['reason'] }}</p>
                             <div class="mt-4 flex items-center justify-between">
                                 <span class="text-2xl font-extrabold text-brand-dark">TT${{ number_format($heroProduct->getPrice(), 2) }}</span>
                                 <a href="{{ route('store.details', $heroProduct->id) }}" class="px-4 py-2 rounded-lg bg-brand-blue hover:bg-brand-purple text-white text-sm font-semibold transition no-underline">

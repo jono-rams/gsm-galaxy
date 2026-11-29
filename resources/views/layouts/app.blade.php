@@ -40,6 +40,9 @@
                             <a href="{{ route('store.index') }}" class="px-3 py-2 rounded-md text-sm font-medium no-underline transition {{ request()->routeIs('store.*', 'shop.*') ? 'bg-white/20 text-white font-semibold' : 'text-gray-100 hover:bg-white/10 hover:text-white' }}">
                                 Products
                             </a>
+                            <a href="{{ route('wizard.index') }}" class="px-3 py-2 rounded-md text-sm font-medium no-underline transition {{ request()->routeIs('wizard.*') ? 'bg-white/20 text-white font-semibold' : 'text-gray-100 hover:bg-white/10 hover:text-white' }}">
+                                Discovery Wizard
+                            </a>
                             <a href="{{ route('compare.index') }}" class="px-3 py-2 rounded-md text-sm font-medium no-underline transition inline-flex items-center gap-1.5 {{ request()->routeIs('compare.*') ? 'bg-white/20 text-white font-semibold' : 'text-gray-100 hover:bg-white/10 hover:text-white' }}">
                                 <span>Compare Specs</span>
                                 @if ($compareCount > 0)
@@ -152,6 +155,7 @@
                     </form>
                     <a href="{{ route('home') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">Home</a>
                     <a href="{{ route('store.index') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">Products</a>
+                    <a href="{{ route('wizard.index') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">Discovery Wizard</a>
                     <a href="{{ route('compare.index') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">Compare Specs ({{ $compareCount }})</a>
                     <a href="{{ route('contact.index') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">Contact Us</a>
                     <a href="{{ route('cart.index') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">Cart ({{ $cartCount }})</a>
@@ -227,6 +231,7 @@
                     <h4 class="text-white font-semibold mb-4 uppercase tracking-wider">Quick Links</h4>
                     <ul class="space-y-2">
                         <li><a href="{{ route('store.index') }}" class="hover:text-white transition no-underline">Products</a></li>
+                        <li><a href="{{ route('wizard.index') }}" class="hover:text-white transition no-underline">AI Discovery Wizard</a></li>
                         <li><a href="{{ route('compare.index') }}" class="hover:text-white transition no-underline">Side-by-Side Comparison</a></li>
                         <li><a href="{{ route('store.index', ['ip_rating' => 'IP68']) }}" class="hover:text-white transition no-underline">IP68 Island-Durable Phones</a></li>
                         <li><a href="{{ route('contact.index') }}" class="hover:text-white transition no-underline">Contact Support</a></li>

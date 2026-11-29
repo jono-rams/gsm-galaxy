@@ -11,8 +11,21 @@
                     Verified Regional Devices ({{ $products->count() }})
                 </h1>
                 <p class="text-sm text-gray-500 mt-1">
-                    Sorted dynamically by smart match score and local Trinidad &amp; Tobago LTE/5G band verification.
+                    Sorted dynamically by Smart Match Score ({{ $scoringContext['mode_label'] ?? 'Island-Context Baseline' }}) and local Trinidad &amp; Tobago LTE/5G band verification.
                 </p>
+                @if (($scoringContext['mode'] ?? 'island_baseline') !== 'island_baseline')
+                    <div class="mt-2 flex flex-wrap items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-brand-purple">
+                            {{ $scoringContext['mode_label'] }}
+                        </span>
+                        <form action="{{ route('wizard.reset') }}" method="POST" class="inline">
+                            @csrf
+                            <button type="submit" class="text-xs font-semibold text-brand-blue hover:text-brand-purple underline">
+                                Reset Personalization
+                            </button>
+                        </form>
+                    </div>
+                @endif
             </div>
 
             <form action="{{ route('store.index') }}" method="GET" class="flex items-center gap-2">
@@ -173,8 +186,11 @@
                                             <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-50 text-brand-blue">Global</span>
                                         @endforelse
                                     </div>
+                                    @php
+                                        $cardMatch = $matchMap[$product->id] ?? ['score' => $product->getMatchScore(), 'reason' => $product->getMatchSummary()];
+                                    @endphp
                                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand-purple text-white shrink-0">
-                                        {{ $product->getMatchScore() }}% Match
+                                        {{ $cardMatch['score'] }}% Match
                                     </span>
                                 </div>
 

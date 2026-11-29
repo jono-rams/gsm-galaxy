@@ -48,7 +48,7 @@
                             {{ $product->brand_name }}
                         </span>
                         <span class="px-3 py-1 rounded-full text-xs font-bold bg-brand-purple text-white shadow-sm">
-                            {{ $product->getMatchScore() }}% Island Match Score
+                            {{ $matchEvaluation['score'] ?? $product->getMatchScore() }}% Island Match Score
                         </span>
                     </div>
 
@@ -57,8 +57,11 @@
                     </div>
 
                     <div class="mt-4 p-3 rounded-lg bg-white border border-gray-200 text-xs text-gray-600">
-                        <span class="font-bold text-brand-purple block mb-0.5">Why It Matches You</span>
-                        <span class="font-mono">{{ $product->getMatchSummary() }}</span>
+                        <div class="flex items-center justify-between gap-2 mb-0.5">
+                            <span class="font-bold text-brand-purple">Why It Matches You</span>
+                            <span class="text-[11px] font-semibold text-gray-400">{{ $scoringContext['mode_label'] ?? 'Island-Context Baseline' }}</span>
+                        </div>
+                        <span class="font-mono">{{ $matchEvaluation['reason'] ?? $product->getMatchSummary() }}</span>
                     </div>
                 </div>
 

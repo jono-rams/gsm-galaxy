@@ -4,21 +4,29 @@ namespace App\Http\Controllers;
 
 use App\Models\FirmwareVariant;
 use App\Models\Product;
+use App\Services\HeuristicScoringService;
 use App\Traits\PhpFlasher;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\Request;
 
 class DetailController extends Controller
 {
     use PhpFlasher;
 
+    public function __construct(public HeuristicScoringService $scoringService) {}
+
     /**
      * Display the handset technical specifications and dynamic regional ROM selector.
      */
-    public function index(int $id): View
+    public function index(Request $request, int $id): View
     {
         $product = Product::with('firmwareVariants')
             ->where('status', 'active')
             ->findOrFail($id);
+
+        $this->scoringService->recordProductView($request, $product);
+        $scoringContext = $this->scoringService->resolveContext($request);
+        $matchEvaluation = $this->scoringService->scoreProduct($product, $scoringContext);
 
         $variants = $product->firmwareVariants->map(function (FirmwareVariant $variant): array {
             return [
@@ -52,6 +60,6 @@ class DetailController extends Controller
             ->take(3)
             ->get();
 
-        return view('store.details', compact('product', 'variants', 'relatedProducts'));
+        return view('store.details', compact('product', 'variants', 'relatedProducts', 'matchEvaluation', 'scoringContext'));
     }
 }

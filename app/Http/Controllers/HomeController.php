@@ -3,30 +3,34 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use App\Services\HeuristicScoringService;
 use App\Traits\PhpFlasher;
 use Illuminate\Contracts\Support\Renderable;
+use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
     use PhpFlasher;
 
-    /**
-     * Create a new controller instance.
-     */
-    public function __construct()
-    {
-        // $this->middleware('auth');
-    }
+    public function __construct(public HeuristicScoringService $scoringService) {}
 
     /**
      * Display the GSM Galaxy storefront homepage with top heuristic matches.
      */
-    public function index(): Renderable
+    public function index(Request $request): Renderable
     {
-        $products = Product::with('firmwareVariants')
+        $scoringContext = $this->scoringService->resolveContext($request);
+        $rawProducts = Product::with('firmwareVariants')
             ->where('status', 'active')
-            ->get()
-            ->sortByDesc(fn (Product $product): int => $product->getMatchScore())
+            ->get();
+
+        $matchMap = [];
+        foreach ($rawProducts as $product) {
+            $matchMap[$product->id] = $this->scoringService->scoreProduct($product, $scoringContext);
+        }
+
+        $products = $rawProducts
+            ->sortByDesc(fn (Product $product): int => $matchMap[$product->id]['score'])
             ->values();
 
         $featuredProducts = $products->where('classification', 'featured')->take(4);
@@ -34,8 +38,10 @@ class HomeController extends Controller
             $featuredProducts = $products->take(4);
         }
 
-        $heroProduct = $products->firstWhere('model_name', 'Xiaomi 13T Pro (512GB)') ?? $products->first();
+        $heroProduct = $scoringContext['mode'] === 'island_baseline'
+            ? ($products->firstWhere('model_name', 'Xiaomi 13T Pro (512GB)') ?? $products->first())
+            : $products->first();
 
-        return view('welcome', compact('featuredProducts', 'heroProduct'));
+        return view('welcome', compact('featuredProducts', 'heroProduct', 'matchMap', 'scoringContext'));
     }
 }
