@@ -48,7 +48,7 @@
                             {{ $product->brand_name }}
                         </span>
                         <span class="px-3 py-1 rounded-full text-xs font-bold bg-brand-purple text-white shadow-sm">
-                            {{ $matchEvaluation['score'] ?? $product->getMatchScore() }}% Island Match Score
+                            {{ $matchEvaluation['score'] ?? $product->getMatchScore() }}% Smart Match Score
                         </span>
                     </div>
 
@@ -59,7 +59,7 @@
                     <div class="mt-4 p-3 rounded-lg bg-white border border-gray-200 text-xs text-gray-600">
                         <div class="flex items-center justify-between gap-2 mb-0.5">
                             <span class="font-bold text-brand-purple">Why It Matches You</span>
-                            <span class="text-[11px] font-semibold text-gray-400">{{ $scoringContext['mode_label'] ?? 'Island-Context Baseline' }}</span>
+                            <span class="text-[11px] font-semibold text-gray-400">{{ $scoringContext['mode_label'] ?? 'Recommended for Trinidad & Tobago' }}</span>
                         </div>
                         <span class="font-mono">{{ $matchEvaluation['reason'] ?? $product->getMatchSummary() }}</span>
                     </div>
@@ -219,7 +219,7 @@
                     <span class="font-mono font-semibold text-brand-dark">{{ $product->battery_mah }}mAh</span>
                 </div>
                 <div class="flex justify-between p-3 rounded-lg bg-gray-50 border border-gray-100">
-                    <span class="text-gray-500 font-medium">Island-Context Match Score</span>
+                    <span class="text-gray-500 font-medium">Smart Match Score</span>
                     <span class="font-mono font-bold text-brand-purple">{{ $product->getMatchScore() }}% Match</span>
                 </div>
             </div>

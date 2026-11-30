@@ -12,7 +12,7 @@ class HeuristicScoringService
     public const string WIZARD_SESSION_KEY = 'wizard_preferences';
 
     /**
-     * Default Island-Context baseline weights (Caribbean humidity/durability + high-contrast camera optics).
+     * Default baseline weights (Caribbean humidity/durability + high-contrast camera optics).
      *
      * @var array<string, float>
      */
@@ -119,7 +119,7 @@ class HeuristicScoringService
     {
         $raw = self::BASELINE_WEIGHTS;
         $mode = 'island_baseline';
-        $modeLabel = 'Island-Context Baseline (IP68 Durability & Optics)';
+        $modeLabel = 'Recommended for Trinidad & Tobago';
 
         $wizard = $wizardOverrides;
         if ($wizard === null && $request !== null) {
@@ -132,7 +132,7 @@ class HeuristicScoringService
         if ($wizard !== null) {
             $raw = $this->applyWizardWeights($raw, $wizard);
             $mode = 'wizard_personalized';
-            $modeLabel = 'Personalized via AI Discovery Wizard';
+            $modeLabel = 'Personalized from Your Wizard Picks';
         } elseif ($request !== null) {
             $telemetry = $this->getTelemetry($request);
             $totalSignals = array_sum($telemetry);
@@ -147,11 +147,11 @@ class HeuristicScoringService
                 $mode = 'telemetry_adapted';
                 $topSignal = array_keys($telemetry, max($telemetry), true)[0] ?? 'durability_views';
                 $modeLabel = match ($topSignal) {
-                    'gaming_views' => 'Adapted to Your High-Refresh Gaming Browsing',
-                    'camera_views' => 'Adapted to Your Creator Camera Focus',
-                    'battery_views' => 'Adapted to Your Endurance Battery Focus',
-                    'budget_views' => 'Adapted to Your TTD Value Focus',
-                    default => 'Adapted to Your Island Durability Focus',
+                    'gaming_views' => 'Tailored to Your Gaming Interests',
+                    'camera_views' => 'Tailored to Your Camera Interests',
+                    'battery_views' => 'Tailored to Your Battery Interests',
+                    'budget_views' => 'Tailored to Your Budget Interests',
+                    default => 'Tailored to Your Durability Interests',
                 };
             }
         }
@@ -362,7 +362,7 @@ class HeuristicScoringService
         $phrases = [];
         foreach ($topPillars as $pillar) {
             $phrase = match ($pillar) {
-                'durability' => strtoupper((string) $product->ip_rating).' Island Durability',
+                'durability' => strtoupper((string) $product->ip_rating).' Water & Dust Resistant',
                 'camera' => "{$product->main_camera_mp}MP ".($product->has_ois ? 'OIS Camera' : 'Camera'),
                 'gaming' => "{$product->display_refresh_hz}Hz Display & {$product->ram_gb}GB RAM",
                 'battery' => "{$product->battery_mah}mAh Endurance",

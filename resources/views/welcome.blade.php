@@ -36,7 +36,7 @@
                                 {{ $heroProduct->getPrimaryRomLabel() }} &bull; {{ $heroProduct->supportsBand4() ? 'Band 4 Ready' : 'Check Bands' }}
                             </span>
                             <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-brand-purple text-white shadow-sm">
-                                {{ $heroMatch['score'] }}% Island Match Score
+                                {{ $heroMatch['score'] }}% Smart Match Score
                             </span>
                         </div>
                         <div class="h-64 bg-white rounded-xl flex items-center justify-center p-4 border border-gray-100">

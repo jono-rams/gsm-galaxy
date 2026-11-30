@@ -86,7 +86,7 @@ class SmartphoneComparisonTest extends TestCase
         $response->assertSee('AWS Band 4 Verified');
         $response->assertSee('Best Value');
         $response->assertSee('Smoothest');
-        $response->assertSee('Island Durable');
+        $response->assertSee('Best IP Rating');
         $response->assertSee('Longest Endurance');
     }
 

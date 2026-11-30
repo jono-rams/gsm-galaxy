@@ -19,7 +19,7 @@ class StorefrontAndRomTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('Xiaomi 13T Pro (512GB)');
-        $response->assertSee('Island Match Score');
+        $response->assertSee('Smart Match Score');
         $response->assertSee('TT$');
         $response->assertSee('Curated for Trinidad');
         $response->assertSee('Top Picks for You');

@@ -10,7 +10,7 @@
         <!-- Header Bar -->
         <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-                <span class="text-xs font-semibold uppercase tracking-wider text-brand-purple">Side-by-Side Hardware Intelligence</span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-brand-purple">Side-by-Side Spec Comparison</span>
                 <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-dark mt-1">
                     Smartphone Comparison ({{ $products->count() }}/{{ $maxDevices }})
                 </h1>
@@ -125,7 +125,7 @@
                         <tbody class="divide-y divide-gray-100 text-sm">
                             <!-- Match Relevance Score -->
                             <tr>
-                                <td class="p-4 font-semibold text-gray-700 bg-gray-50/50">Island Match Score</td>
+                                <td class="p-4 font-semibold text-gray-700 bg-gray-50/50">Smart Match Score</td>
                                 @foreach ($products as $product)
                                     @php
                                         $score = $product->getMatchScore();
@@ -283,7 +283,7 @@
                                         <div class="flex items-center gap-2 font-mono font-semibold text-brand-dark">
                                             <span>{{ $product->ip_rating }}</span>
                                             @if ($isBest)
-                                                <span class="px-2 py-0.5 rounded font-sans text-[11px] font-bold bg-green-100 text-green-800">Island Durable</span>
+                                                <span class="px-2 py-0.5 rounded font-sans text-[11px] font-bold bg-green-100 text-green-800">Best IP Rating</span>
                                             @endif
                                         </div>
                                     </td>

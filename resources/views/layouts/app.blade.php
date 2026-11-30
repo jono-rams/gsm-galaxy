@@ -15,7 +15,7 @@
     <div id="app" class="flex-grow flex flex-col">
         <!-- Announcement Bar -->
         <div class="bg-brand-dark text-gray-200 text-xs py-2 px-4 text-center tracking-wider font-medium">
-            TRINIDAD &amp; TOBAGO SMARTPHONE ECOSYSTEM &bull; VERIFIED GLOBAL &amp; EEA ROMS &bull; AWS BAND 4 READY
+            TRINIDAD &amp; TOBAGO UNLOCKED SMARTPHONES &bull; VERIFIED GLOBAL &amp; EEA ROMS &bull; AWS BAND 4 READY
         </div>
 
         <!-- Top Navigation -->
@@ -225,7 +225,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div>
                     <h3 class="text-xl font-bold text-white mb-4">GSM Galaxy</h3>
-                    <p class="text-gray-400">Trinidad &amp; Tobago's intelligent smartphone ecosystem. Verified Global/EEA/CN ROMs, AWS Band 4 checks, and smart match scoring.</p>
+                    <p class="text-gray-400">Unlocked smartphones for Trinidad &amp; Tobago with verified Global, EEA, and CN ROMs, AWS Band 4 checks, and Smart Match Scores.</p>
                 </div>
                 <div>
                     <h4 class="text-white font-semibold mb-4 uppercase tracking-wider">Quick Links</h4>
@@ -233,7 +233,7 @@
                         <li><a href="{{ route('store.index') }}" class="hover:text-white transition no-underline">Products</a></li>
                         <li><a href="{{ route('wizard.index') }}" class="hover:text-white transition no-underline">AI Discovery Wizard</a></li>
                         <li><a href="{{ route('compare.index') }}" class="hover:text-white transition no-underline">Side-by-Side Comparison</a></li>
-                        <li><a href="{{ route('store.index', ['ip_rating' => 'IP68']) }}" class="hover:text-white transition no-underline">IP68 Island-Durable Phones</a></li>
+                        <li><a href="{{ route('store.index', ['ip_rating' => 'IP68']) }}" class="hover:text-white transition no-underline">IP68 Water-Resistant Phones</a></li>
                         <li><a href="{{ route('contact.index') }}" class="hover:text-white transition no-underline">Contact Support</a></li>
                     </ul>
                 </div>

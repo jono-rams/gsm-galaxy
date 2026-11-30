@@ -30,6 +30,7 @@ Route::delete('/compare/remove/{id}', [CompareController::class, 'remove'])->nam
 Route::post('/compare/clear', [CompareController::class, 'clear'])->name('compare.clear');
 
 Route::get('/wizard', [WizardController::class, 'index'])->name('wizard.index');
+Route::get('/wizard/results', [WizardController::class, 'results'])->name('wizard.results');
 Route::post('/wizard/recommend', [WizardController::class, 'recommend'])->name('wizard.recommend');
 Route::post('/wizard/reset', [WizardController::class, 'reset'])->name('wizard.reset');
 

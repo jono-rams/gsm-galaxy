@@ -62,8 +62,18 @@
             </div>
         @endif
 
-        <!-- Interactive 3-Step Form -->
-        <form action="{{ route('wizard.recommend') }}" method="POST" class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden mb-10">
+        <!-- Interactive 3-Step Form (Shown only before generating picks) -->
+        @if ($recommendations === null)
+            @if (! empty($hasSavedPreferences))
+                <div class="mb-6 bg-purple-50 border border-purple-200 text-brand-purple rounded-xl px-4 py-3 text-xs font-semibold flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <span>You already have personalized Discovery Wizard picks saved in this session.</span>
+                    <a href="{{ route('wizard.results') }}" class="underline font-bold text-brand-purple hover:text-brand-blue no-underline">
+                        View My Current Top Picks &rarr;
+                    </a>
+                </div>
+            @endif
+
+            <form action="{{ route('wizard.recommend') }}" method="POST" class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden mb-10">
             @csrf
 
             <!-- Stepper Bar -->
@@ -95,7 +105,7 @@
                             $intents = [
                                 'videography' => ['title' => 'Mobile Videography & Content Creation', 'desc' => 'Prioritizes 50MP+ OIS optics, low-light stabilization, and crisp sunlight dynamic range.'],
                                 'gaming' => ['title' => 'Heavy Mobile Gaming (120Hz–165Hz)', 'desc' => 'Prioritizes ultra-smooth refresh rates, flagship Snapdragon/Dimensity silicon, and 12GB–16GB RAM.'],
-                                'durability' => ['title' => 'Two-Day Battery & Island Durability', 'desc' => 'Prioritizes IP68 water/dust protection for Caribbean humidity and 5000mAh+ endurance.'],
+                                'durability' => ['title' => 'Two-Day Battery & Water Resistance', 'desc' => 'Prioritizes IP68 water/dust protection for tropical humidity and 5000mAh+ endurance.'],
                                 'balanced' => ['title' => 'Balanced All-Rounder Flagship', 'desc' => 'Balanced Trinidad & Tobago scoring across camera, IP rating, battery, display, and TTD value.'],
                             ];
                         @endphp
@@ -266,18 +276,22 @@
                 </div>
             </div>
         </form>
-
-        <!-- Ranked Recommendations Output -->
-        @if ($recommendations !== null)
+        @else
+            <!-- Ranked Recommendations Output -->
             <div>
-                <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-5">
+                <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-5">
                     <div>
                         <span class="text-xs font-bold uppercase tracking-wider text-brand-purple">{{ $scoringContext['mode_label'] }}</span>
                         <h2 class="text-2xl font-extrabold text-brand-dark mt-0.5">Top Picks for You</h2>
                     </div>
-                    <a href="{{ route('store.index', ['sort' => 'match']) }}" class="text-xs font-semibold text-brand-blue hover:text-brand-purple no-underline">
-                        View All Products Ranked for You &rarr;
-                    </a>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a href="{{ route('wizard.index') }}" class="px-4 py-2 rounded-lg bg-white border border-gray-300 text-brand-dark hover:border-brand-purple hover:text-brand-purple text-xs font-semibold transition no-underline">
+                            Retake Wizard / Adjust Preferences
+                        </a>
+                        <a href="{{ route('store.index', ['sort' => 'match']) }}" class="text-xs font-semibold text-brand-blue hover:text-brand-purple no-underline">
+                            View All Products Ranked for You &rarr;
+                        </a>
+                    </div>
                 </div>
 
                 @if ($usedFallback)

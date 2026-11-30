@@ -50,7 +50,7 @@ class DiscoveryWizardAndScoringTest extends TestCase
 
         $storePage = $this->withoutVite()->get(route('store.index'));
         $storePage->assertStatus(200);
-        $storePage->assertSee('Adapted to Your High-Refresh Gaming Browsing');
+        $storePage->assertSee('Tailored to Your Gaming Interests');
 
         $adaptedContext = $service->resolveContext(request());
         $this->assertSame('telemetry_adapted', $adaptedContext['mode']);
@@ -87,9 +87,12 @@ class DiscoveryWizardAndScoringTest extends TestCase
             'rom_preference' => 'verified_only',
         ];
 
+        $firstPost = $this->actingAs($user)->post(route('wizard.recommend'), $payload);
+        $firstPost->assertRedirect(route('wizard.results'));
+
         $firstRun = $this->actingAs($user)
             ->withoutVite()
-            ->post(route('wizard.recommend'), $payload);
+            ->get(route('wizard.results'));
 
         $firstRun->assertStatus(200);
         $firstRun->assertSee('Top Picks for You');
@@ -97,17 +100,17 @@ class DiscoveryWizardAndScoringTest extends TestCase
         $firstRun->assertSee('ROG Phone 8 Pro (512GB)');
         $firstRun->assertSee('Xiaomi 13T Pro (512GB)');
         $firstRun->assertSee('+50 XP');
+        $firstRun->assertSee('Retake Wizard / Adjust Preferences');
+        $firstRun->assertDontSee('Generate My Top Picks');
 
         $user->refresh();
         $this->assertSame(260, $user->xp_points);
         $this->assertSame('Silver', $user->vip_tier);
         $this->assertSame(1, XpLog::where('user_id', $user->id)->where('action_type', 'wizard_completed')->count());
 
-        $secondRun = $this->actingAs($user)
-            ->withoutVite()
-            ->post(route('wizard.recommend'), $payload);
+        $secondPost = $this->actingAs($user)->post(route('wizard.recommend'), $payload);
+        $secondPost->assertRedirect(route('wizard.results'));
 
-        $secondRun->assertStatus(200);
         $user->refresh();
         $this->assertSame(260, $user->xp_points);
         $this->assertSame(1, XpLog::where('user_id', $user->id)->where('action_type', 'wizard_completed')->count());
@@ -117,7 +120,7 @@ class DiscoveryWizardAndScoringTest extends TestCase
     {
         $this->seed(DatabaseSeeder::class);
 
-        $fallbackResponse = $this->withoutVite()->post(route('wizard.recommend'), [
+        $this->post(route('wizard.recommend'), [
             'intent' => 'durability',
             'priority_camera' => 2,
             'priority_durability' => 5,
@@ -126,15 +129,18 @@ class DiscoveryWizardAndScoringTest extends TestCase
             'require_ip68' => 1,
             'max_budget_ttd' => 2200,
             'rom_preference' => 'verified_only',
-        ]);
+        ])->assertRedirect(route('wizard.results'));
+
+        $fallbackResponse = $this->withoutVite()->get(route('wizard.results'));
 
         $fallbackResponse->assertStatus(200);
         $fallbackResponse->assertSee('Showing the closest high-scoring alternatives');
         $fallbackResponse->assertSee('Top Picks for You');
+        $fallbackResponse->assertDontSee('Generate My Top Picks');
 
         $this->assertNotNull(session(HeuristicScoringService::WIZARD_SESSION_KEY));
 
-        $this->from(route('wizard.index'))
+        $this->from(route('wizard.results'))
             ->post(route('wizard.reset'))
             ->assertRedirect(route('wizard.index'))
             ->assertSessionHas('alert_success');

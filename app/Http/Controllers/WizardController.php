@@ -17,26 +17,16 @@ class WizardController extends Controller
     public function __construct(public HeuristicScoringService $scoringService) {}
 
     /**
-     * Display the interactive Guided AI Discovery Wizard.
+     * Display the interactive 3-step Guided AI Discovery Wizard form.
      */
     public function index(Request $request): View
     {
-        $savedPreferences = $request->session()->get(HeuristicScoringService::WIZARD_SESSION_KEY, [
-            'intent' => 'videography',
-            'priority_camera' => 5,
-            'priority_durability' => 4,
-            'priority_gaming' => 3,
-            'priority_battery' => 4,
-            'require_ois' => true,
-            'require_ip68' => false,
-            'min_refresh_hz' => 120,
-            'min_storage_gb' => 256,
-            'max_budget_ttd' => 5500,
-            'rom_preference' => 'verified_only',
-        ]);
+        $savedPreferences = $this->getStoredPreferences($request);
+        $hasSavedPreferences = is_array($request->session()->get(HeuristicScoringService::WIZARD_SESSION_KEY));
 
         return view('wizard.index', [
             'preferences' => $savedPreferences,
+            'hasSavedPreferences' => $hasSavedPreferences,
             'recommendations' => null,
             'usedFallback' => false,
             'xpJustAwarded' => 0,
@@ -45,9 +35,9 @@ class WizardController extends Controller
     }
 
     /**
-     * Process Guided AI Discovery Wizard responses and return ranked recommendations.
+     * Save wizard preferences, award session-throttled XP, and redirect to GET results (PRG pattern).
      */
-    public function recommend(RecommendWizardRequest $request): View
+    public function recommend(RecommendWizardRequest $request): RedirectResponse
     {
         $preferences = [
             'intent' => (string) $request->validated('intent'),
@@ -65,32 +55,61 @@ class WizardController extends Controller
 
         $request->session()->put(HeuristicScoringService::WIZARD_SESSION_KEY, $preferences);
 
+        $xpJustAwarded = 0;
+        $user = $request->user();
+        if ($user instanceof User && ! $request->session()->get('xp_awarded.wizard_completed', false)) {
+            $user->awardXp(
+                self::WIZARD_XP,
+                'wizard_completed',
+                'Completed Guided AI Discovery Wizard'
+            );
+            $request->session()->put('xp_awarded.wizard_completed', true);
+            $xpJustAwarded = self::WIZARD_XP;
+        }
+
+        return redirect()
+            ->route('wizard.results')
+            ->with('wizard_xp_awarded', $xpJustAwarded);
+    }
+
+    /**
+     * Display ranked smartphone recommendations without showing the wizard questionnaire again.
+     */
+    public function results(Request $request): View|RedirectResponse
+    {
+        $stored = $request->session()->get(HeuristicScoringService::WIZARD_SESSION_KEY);
+        if (! is_array($stored) || $stored === []) {
+            return redirect()->route('wizard.index');
+        }
+
+        $preferences = $stored;
+
         $allActive = Product::with('firmwareVariants')
             ->where('status', 'active')
             ->get();
 
         $filtered = $allActive->filter(function (Product $product) use ($preferences): bool {
-            if ($product->getPrice() > $preferences['max_budget_ttd']) {
+            if ($product->getPrice() > (float) $preferences['max_budget_ttd']) {
                 return false;
             }
 
-            if ($preferences['require_ois'] && ! $product->has_ois) {
+            if (! empty($preferences['require_ois']) && ! $product->has_ois) {
                 return false;
             }
 
-            if ($preferences['require_ip68'] && strtoupper((string) $product->ip_rating) !== 'IP68') {
+            if (! empty($preferences['require_ip68']) && strtoupper((string) $product->ip_rating) !== 'IP68') {
                 return false;
             }
 
-            if ($preferences['min_refresh_hz'] !== null && (int) $product->display_refresh_hz < $preferences['min_refresh_hz']) {
+            if (! empty($preferences['min_refresh_hz']) && (int) $product->display_refresh_hz < (int) $preferences['min_refresh_hz']) {
                 return false;
             }
 
-            if ($preferences['min_storage_gb'] !== null && (int) $product->storage_gb < $preferences['min_storage_gb']) {
+            if (! empty($preferences['min_storage_gb']) && (int) $product->storage_gb < (int) $preferences['min_storage_gb']) {
                 return false;
             }
 
-            if ($preferences['rom_preference'] === 'verified_only' && ! $product->supportsBand4()) {
+            if (($preferences['rom_preference'] ?? 'verified_only') === 'verified_only' && ! $product->supportsBand4()) {
                 return false;
             }
 
@@ -120,29 +139,18 @@ class WizardController extends Controller
             ->take(4)
             ->values();
 
-        $xpJustAwarded = 0;
-        $user = $request->user();
-        if ($user instanceof User && ! $request->session()->get('xp_awarded.wizard_completed', false)) {
-            $user->awardXp(
-                self::WIZARD_XP,
-                'wizard_completed',
-                'Completed Guided AI Discovery Wizard'
-            );
-            $request->session()->put('xp_awarded.wizard_completed', true);
-            $xpJustAwarded = self::WIZARD_XP;
-        }
-
         return view('wizard.index', [
             'preferences' => $preferences,
+            'hasSavedPreferences' => true,
             'recommendations' => $recommendations,
             'usedFallback' => $usedFallback,
-            'xpJustAwarded' => $xpJustAwarded,
+            'xpJustAwarded' => (int) $request->session()->get('wizard_xp_awarded', 0),
             'scoringContext' => $scoringContext,
         ]);
     }
 
     /**
-     * Reset session wizard preferences and behavioural telemetry back to Island-Context baseline.
+     * Reset saved wizard preferences and browsing personalization to defaults.
      */
     public function reset(Request $request): RedirectResponse
     {
@@ -151,9 +159,44 @@ class WizardController extends Controller
             HeuristicScoringService::TELEMETRY_SESSION_KEY,
         ]);
 
+        $previousUrl = url()->previous();
+        if (str_contains($previousUrl, '/wizard')) {
+            return redirect()->route('wizard.index')->with(
+                'alert_success',
+                'Your recommendations have been reset to default.'
+            );
+        }
+
         return redirect()->back()->with(
             'alert_success',
-            'Personalization reset to default Trinidad & Tobago Island-Context baseline weights.'
+            'Your recommendations have been reset to default.'
         );
+    }
+
+    /**
+     * Retrieve saved wizard preferences or defaults for form hydration.
+     *
+     * @return array<string, mixed>
+     */
+    protected function getStoredPreferences(Request $request): array
+    {
+        $saved = $request->session()->get(HeuristicScoringService::WIZARD_SESSION_KEY);
+        if (is_array($saved) && $saved !== []) {
+            return $saved;
+        }
+
+        return [
+            'intent' => 'videography',
+            'priority_camera' => 5,
+            'priority_durability' => 4,
+            'priority_gaming' => 3,
+            'priority_battery' => 4,
+            'require_ois' => true,
+            'require_ip68' => false,
+            'min_refresh_hz' => 120,
+            'min_storage_gb' => 256,
+            'max_budget_ttd' => 5500,
+            'rom_preference' => 'verified_only',
+        ];
     }
 }

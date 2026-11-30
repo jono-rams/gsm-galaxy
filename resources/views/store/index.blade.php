@@ -11,7 +11,7 @@
                     Verified Regional Devices ({{ $products->count() }})
                 </h1>
                 <p class="text-sm text-gray-500 mt-1">
-                    Sorted dynamically by Smart Match Score ({{ $scoringContext['mode_label'] ?? 'Island-Context Baseline' }}) and local Trinidad &amp; Tobago LTE/5G band verification.
+                    Sorted dynamically by Smart Match Score ({{ $scoringContext['mode_label'] ?? 'Recommended for Trinidad & Tobago' }}) and local Trinidad &amp; Tobago LTE/5G band verification.
                 </p>
                 @if (($scoringContext['mode'] ?? 'island_baseline') !== 'island_baseline')
                     <div class="mt-2 flex flex-wrap items-center gap-2">

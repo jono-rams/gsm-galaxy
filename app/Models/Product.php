@@ -117,7 +117,7 @@ class Product extends Model
     }
 
     /**
-     * Compute a deterministic bounded (50-99) Island-Context Match Relevance Score.
+     * Compute a bounded (50-99) Smart Match Score for this handset.
      *
      * @param  array<string, mixed>|null  $preferences
      */
@@ -156,7 +156,7 @@ class Product extends Model
     {
         $oisLabel = $this->has_ois ? 'OIS ' : '';
 
-        return "{$this->ip_rating} Island Durability • {$this->main_camera_mp}MP {$oisLabel}Optics • {$this->display_refresh_hz}Hz";
+        return "{$this->ip_rating} Water & Dust Resistant • {$this->main_camera_mp}MP {$oisLabel}Camera • {$this->display_refresh_hz}Hz";
     }
 
     /**
