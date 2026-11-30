@@ -6,6 +6,7 @@ use App\Http\Controllers\CheckoutPaymentController;
 use App\Http\Controllers\CheckoutSuccessController;
 use App\Http\Controllers\CompareController;
 use App\Http\Controllers\DetailController;
+use App\Http\Controllers\LoyaltyController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\WizardController;
@@ -65,6 +66,12 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/orders/{id}/confirmation', [CheckoutSuccessController::class, 'index'])->name('orders.confirmation');
 
     Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
+
+    Route::get('/loyalty', [LoyaltyController::class, 'index'])->name('loyalty.dashboard');
+
+    Route::get('/profile', [LoyaltyController::class, 'index'])->name('profile.index');
+
+    Route::post('/loyalty/reviews', [LoyaltyController::class, 'storeReview'])->name('loyalty.reviews.store');
 });
 
 include 'filament-routes.php';

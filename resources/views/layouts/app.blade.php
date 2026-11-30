@@ -94,11 +94,11 @@
                                 <a href="{{ route('register') }}" class="ml-2 px-4 py-2 bg-white text-brand-blue text-sm font-semibold rounded-md shadow hover:bg-gray-100 transition duration-150 no-underline">{{ __('Sign Up') }}</a>
                             @endif
                         @else
-                            <div class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-semibold text-white">
+                            <a href="{{ route('loyalty.dashboard') }}" class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold text-white no-underline transition" title="VIP Loyalty Dashboard">
                                 <span>{{ Auth::user()->vip_tier ?? 'Bronze' }}</span>
                                 <span>&bull;</span>
                                 <span>{{ Auth::user()->xp_points ?? 0 }} XP</span>
-                            </div>
+                            </a>
 
                             <div class="ml-1 relative" x-data="{ dropdownOpen: false }" @click.away="dropdownOpen = false">
                                 <div>
@@ -118,6 +118,9 @@
                                             Admin Panel
                                         </a>
                                     @endif
+                                    <a href="{{ route('loyalty.dashboard') }}" class="block px-4 py-2 text-sm text-brand-purple font-semibold hover:bg-gray-100 no-underline">
+                                        VIP Loyalty Club
+                                    </a>
                                     <a href="{{ route('cart.index') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 no-underline">
                                         Shopping Cart ({{ $cartCount }})
                                     </a>
@@ -160,6 +163,7 @@
                     <a href="{{ route('contact.index') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">Contact Us</a>
                     <a href="{{ route('cart.index') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">Cart ({{ $cartCount }})</a>
                     @auth
+                        <a href="{{ route('loyalty.dashboard') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">VIP Loyalty Club</a>
                         <a href="{{ route('orders.index') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">My Orders</a>
                     @endauth
                     @guest
