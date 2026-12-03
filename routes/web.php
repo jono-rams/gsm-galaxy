@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\AdminOrderController;
+use App\Http\Controllers\Admin\AdminProductController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CheckoutPaymentController;
@@ -72,6 +75,23 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/profile', [LoyaltyController::class, 'index'])->name('profile.index');
 
     Route::post('/loyalty/reviews', [LoyaltyController::class, 'storeReview'])->name('loyalty.reviews.store');
+});
+
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function (): void {
+    Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('/inventory', [AdminProductController::class, 'index'])->name('products.index');
+    Route::get('/inventory/create', [AdminProductController::class, 'create'])->name('products.create');
+    Route::post('/inventory', [AdminProductController::class, 'store'])->name('products.store');
+    Route::get('/inventory/{product}/edit', [AdminProductController::class, 'edit'])->name('products.edit');
+    Route::put('/inventory/{product}', [AdminProductController::class, 'update'])->name('products.update');
+    Route::delete('/inventory/{product}', [AdminProductController::class, 'destroy'])->name('products.destroy');
+
+    Route::post('/inventory/{product}/variants', [AdminProductController::class, 'storeVariant'])->name('products.variants.store');
+    Route::delete('/inventory/{product}/variants/{variant}', [AdminProductController::class, 'destroyVariant'])->name('products.variants.destroy');
+
+    Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders.index');
+    Route::patch('/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.status');
 });
 
 include 'filament-routes.php';

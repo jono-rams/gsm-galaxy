@@ -60,8 +60,9 @@
                         <div class="relative w-full">
                             <input
                                 type="text"
+                                id="navbar-search"
                                 name="search"
-                                value="{{ request('search') }}"
+                                value="{{ request()->routeIs('store.*', 'shop.*') ? request('search') : '' }}"
                                 placeholder="Search Xiaomi, Vivo, Nothing, Sony, chipset..."
                                 class="w-full pl-4 pr-10 py-2 rounded-full border-none focus:ring-2 focus:ring-brand-accent text-sm text-gray-800 shadow-inner"
                             >
@@ -114,8 +115,8 @@
                                         {{ Auth::user()->vip_tier ?? 'Bronze' }} VIP &bull; {{ Auth::user()->xp_points ?? 0 }} XP
                                     </div>
                                     @if (Auth::user()->role === 'admin')
-                                        <a href="{{ url('/admin') }}" class="block px-4 py-2 text-sm text-brand-purple font-semibold hover:bg-gray-100 no-underline">
-                                            Admin Panel
+                                        <a href="{{ route('admin.dashboard') }}" class="block px-4 py-2 text-sm text-brand-purple font-semibold hover:bg-gray-100 no-underline">
+                                            Admin Dashboard
                                         </a>
                                     @endif
                                     <a href="{{ route('loyalty.dashboard') }}" class="block px-4 py-2 text-sm text-brand-purple font-semibold hover:bg-gray-100 no-underline">
@@ -154,7 +155,7 @@
             <div :class="{'block': open, 'hidden': !open}" class="hidden sm:hidden bg-brand-blue">
                 <div class="px-4 pt-2 pb-4 space-y-1">
                     <form action="{{ route('store.index') }}" method="GET" class="mb-2">
-                        <input type="text" name="search" value="{{ request('search') }}" placeholder="Search Xiaomi, Vivo, Nothing, Sony..." class="w-full px-3 py-2 rounded-md border-none text-sm text-gray-800">
+                        <input type="text" id="mobile-search" name="search" value="{{ request()->routeIs('store.*', 'shop.*') ? request('search') : '' }}" placeholder="Search Xiaomi, Vivo, Nothing, Sony..." class="w-full px-3 py-2 rounded-md border-none text-sm text-gray-800">
                     </form>
                     <a href="{{ route('home') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">Home</a>
                     <a href="{{ route('store.index') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">Products</a>
@@ -181,8 +182,8 @@
                             </div>
                             <div class="mt-2 space-y-1">
                                 @if (Auth::user()->role === 'admin')
-                                    <a href="{{ url('/admin') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">
-                                        Admin Panel
+                                    <a href="{{ route('admin.dashboard') }}" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">
+                                        Admin Dashboard
                                     </a>
                                 @endif
                                 <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="block px-3 py-2 text-base font-medium text-white hover:bg-brand-purple rounded-md no-underline">
@@ -245,7 +246,7 @@
                     <h4 class="text-white font-semibold mb-4 uppercase tracking-wider">Newsletter</h4>
                     <p class="text-gray-400 mb-2">Subscribe to get special offers and regional ROM updates.</p>
                     <div class="flex">
-                        <input type="email" placeholder="Email address" class="px-3 py-2 w-full rounded-l-md border-none text-gray-900 focus:ring-brand-accent">
+                        <input type="email" id="newsletter_email" name="newsletter_email" placeholder="Email address" class="px-3 py-2 w-full rounded-l-md border-none text-gray-900 focus:ring-brand-accent">
                         <button type="button" class="bg-brand-accent text-white px-4 py-2 rounded-r-md hover:bg-blue-600 transition">Subscribe</button>
                     </div>
                 </div>
