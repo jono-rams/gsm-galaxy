@@ -226,7 +226,7 @@
             @yield('content')
         </main>
 
-        <footer class="bg-brand-dark text-gray-300 py-10 text-sm">
+        <footer class="bg-brand-dark text-gray-300 py-10 text-sm print:hidden">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div>
                     <h3 class="text-xl font-bold text-white mb-4">GSM Galaxy</h3>
@@ -256,5 +256,7 @@
             </div>
         </footer>
     </div>
+
+    <x-chatbot-widget />
 </body>
 </html>
