@@ -206,26 +206,32 @@
                                                 <span class="block text-xs text-gray-500">Starting at</span>
                                                 <span class="text-lg font-bold text-brand-dark tabular-nums">TT${{ number_format($product->getPrice(), 2) }}</span>
                                             </div>
-                                            <a href="{{ route('store.details', $product->id) }}" class="px-3.5 py-2 rounded-lg bg-brand-purple hover:bg-purple-900 text-white text-xs font-semibold transition no-underline">
-                                                View Specs &amp; ROMs
+                                            <a href="{{ route('store.details', $product->id) }}" class="text-xs font-semibold text-brand-blue hover:text-brand-purple no-underline">
+                                                View Specs &rarr;
                                             </a>
                                         </div>
 
-                                        @php
-                                            $inCompare = in_array($product->id, (array) session('compare_ids', []), true);
-                                        @endphp
-                                        @if ($inCompare)
-                                            <a href="{{ route('compare.index') }}" class="w-full text-center py-1.5 px-3 rounded-lg bg-purple-50 text-brand-purple border border-purple-200 text-xs font-semibold hover:bg-purple-100 transition no-underline">
-                                                In Comparison &middot; View
+                                        <div class="grid grid-cols-2 gap-2">
+                                            <a href="{{ route('cart.addfromstorepage', $product->id) }}" class="text-center py-1.5 px-2.5 rounded-lg bg-brand-purple hover:bg-purple-900 text-white text-xs font-semibold transition no-underline">
+                                                Add to Cart
                                             </a>
-                                        @else
-                                            <form action="{{ route('compare.add', $product->id) }}" method="POST">
-                                                @csrf
-                                                <button type="submit" class="w-full py-1.5 px-3 rounded-lg bg-white hover:bg-gray-50 text-gray-700 border border-gray-200 hover:border-gray-300 text-xs font-semibold transition">
-                                                    + Add to Compare
-                                                </button>
-                                            </form>
-                                        @endif
+
+                                            @php
+                                                $inCompare = in_array($product->id, (array) session('compare_ids', []), true);
+                                            @endphp
+                                            @if ($inCompare)
+                                                <a href="{{ route('compare.index') }}" class="text-center py-1.5 px-2.5 rounded-lg bg-purple-50 text-brand-purple border border-purple-200 text-xs font-semibold hover:bg-purple-100 transition no-underline">
+                                                    In Compare
+                                                </a>
+                                            @else
+                                                <form action="{{ route('compare.add', $product->id) }}" method="POST">
+                                                    @csrf
+                                                    <button type="submit" class="w-full py-1.5 px-2.5 rounded-lg bg-white hover:bg-gray-50 text-gray-700 border border-gray-200 hover:border-gray-300 text-xs font-semibold transition">
+                                                        + Compare
+                                                    </button>
+                                                </form>
+                                            @endif
+                                        </div>
                                     </div>
                                 </div>
                             </div>

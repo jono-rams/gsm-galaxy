@@ -1,5 +1,6 @@
 <div
-    class="fixed bottom-5 right-5 z-50 print:hidden"
+    class="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-50 print:hidden max-w-[calc(100vw-3rem)]"
+    style="position: fixed; bottom: 24px; right: 24px; z-index: 60;"
     x-data="{
         open: false,
         loading: false,
@@ -71,7 +72,7 @@
         x-show="open"
         x-transition
         style="display: none;"
-        class="mb-3 w-80 sm:w-96 bg-white rounded-lg shadow-lg border border-gray-200 overflow-hidden flex flex-col"
+        class="mb-4 w-80 sm:w-96 max-w-full bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden flex flex-col"
         role="dialog"
         aria-label="GSM Galaxy Virtual Sales Assistant"
     >
@@ -165,18 +166,22 @@
         </form>
     </div>
 
-    <!-- Floating Trigger Button -->
+    <!-- Floating Circular Trigger Button -->
     <div class="flex justify-end">
         <button
             type="button"
             @click="open = !open"
-            class="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-brand-purple hover:bg-brand-blue text-white text-sm font-semibold shadow-lg transition"
-            aria-label="Toggle GSM Galaxy Sales Assistant"
+            title="Ask GSM Galaxy"
+            class="h-14 w-14 rounded-full bg-brand-purple hover:bg-purple-900 text-white inline-flex items-center justify-center shadow-md border border-purple-900/20 transition focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-purple"
+            aria-label="Ask GSM Galaxy"
         >
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg x-show="!open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
             </svg>
-            <span x-text="open ? 'Close Chat' : 'Ask GSM Galaxy'"></span>
+            <svg x-show="open" style="display: none;" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            <span class="sr-only">Ask GSM Galaxy</span>
         </button>
     </div>
 </div>

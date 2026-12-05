@@ -104,10 +104,15 @@
                                     {{ $product->ram_gb }}GB/{{ $product->storage_gb }}GB &middot; {{ $product->display_refresh_hz }}Hz &middot; {{ $product->ip_rating }} &middot; {{ $product->main_camera_mp }}MP {{ $product->has_ois ? 'OIS' : '' }}
                                 </p>
                             </div>
-                            <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
-                                <span class="text-lg font-bold text-brand-dark tabular-nums">TT${{ number_format($product->getPrice(), 2) }}</span>
-                                <a href="{{ route('store.details', $product->id) }}" class="px-3 py-1.5 rounded-lg bg-brand-purple hover:bg-purple-900 text-white text-xs font-semibold transition no-underline">
-                                    View Specs
+                            <div class="mt-4 pt-3 border-t border-gray-100 flex flex-col gap-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-lg font-bold text-brand-dark tabular-nums">TT${{ number_format($product->getPrice(), 2) }}</span>
+                                    <a href="{{ route('store.details', $product->id) }}" class="text-xs font-semibold text-brand-blue hover:text-brand-purple no-underline">
+                                        View Specs &rarr;
+                                    </a>
+                                </div>
+                                <a href="{{ route('cart.addfromstorepage', $product->id) }}" class="w-full text-center py-1.5 px-3 rounded-lg bg-brand-purple hover:bg-purple-900 text-white text-xs font-semibold transition no-underline">
+                                    Add to Cart
                                 </a>
                             </div>
                         </div>

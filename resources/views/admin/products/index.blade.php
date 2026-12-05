@@ -3,14 +3,9 @@
 @section('content')
 <div class="bg-brand-light py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-dark">Smartphone Inventory ({{ $products->count() }})</h1>
-                <p class="text-sm text-gray-500 mt-1">Create, update, or remove smartphone listings and their regional ROM variants.</p>
-            </div>
-            <a href="{{ route('admin.products.create') }}" class="px-5 py-2.5 rounded-lg bg-brand-purple hover:bg-brand-blue text-white text-sm font-semibold transition no-underline shadow-sm">
-                + Add New Smartphone
-            </a>
+        <div class="mb-6">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-dark">Smartphone Inventory ({{ $products->count() }})</h1>
+            <p class="text-sm text-gray-500 mt-1">Create, update, or remove smartphone listings and their regional ROM variants.</p>
         </div>
 
         @include('admin.partials.nav')
