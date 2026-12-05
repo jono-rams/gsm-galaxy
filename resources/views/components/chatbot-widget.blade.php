@@ -71,17 +71,17 @@
         x-show="open"
         x-transition
         style="display: none;"
-        class="mb-3 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden flex flex-col"
+        class="mb-3 w-80 sm:w-96 bg-white rounded-lg shadow-lg border border-gray-200 overflow-hidden flex flex-col"
         role="dialog"
         aria-label="GSM Galaxy Virtual Sales Assistant"
     >
         <!-- Header -->
-        <div class="bg-gradient-to-r from-brand-purple to-brand-blue text-white px-4 py-3.5 flex items-center justify-between">
+        <div class="bg-brand-dark text-white px-4 py-3 flex items-center justify-between border-b border-gray-800">
             <div>
                 <h3 class="text-sm font-bold leading-tight">GSM Galaxy Sales Assistant</h3>
-                <p class="text-[11px] text-purple-100">24/7 Trinidad &amp; Tobago Smartphone Help</p>
+                <p class="text-xs text-gray-300">Trinidad &amp; Tobago Smartphone Help</p>
             </div>
-            <button type="button" @click="open = false" aria-label="Close chat" class="text-white/80 hover:text-white text-xl font-bold leading-none px-1">
+            <button type="button" @click="open = false" aria-label="Close chat" class="text-gray-300 hover:text-white text-xl font-bold leading-none px-1">
                 &times;
             </button>
         </div>

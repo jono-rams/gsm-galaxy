@@ -1,29 +1,30 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="bg-brand-light py-12 sm:py-16">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-10">
-            <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">Contact Technical Support</h1>
-            <p class="mt-3 text-base text-gray-600 max-w-2xl mx-auto">
+<div class="bg-brand-light py-10">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-6">
+            <h1 class="text-2xl sm:text-3xl font-bold text-brand-dark">Contact Technical Support</h1>
+            <p class="mt-2 text-sm text-gray-600">
                 Have questions about Digicel/Bmobile AWS Band 4 compatibility, Global/EEA/CN ROMs, stock availability, or an existing order? Send our Trinidad &amp; Tobago team a message.
             </p>
         </div>
 
-        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-            <div class="p-6 sm:p-8">
-                <form action="{{ route('contact.store') }}" method="POST" class="space-y-6">
+        <div class="bg-white rounded-lg border border-gray-200 overflow-hidden">
+            <div class="p-6">
+                <form action="{{ route('contact.store') }}" method="POST" class="space-y-5">
                     @csrf
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                         <div>
-                            <label for="name" class="block text-sm font-medium text-gray-700">Your Name</label>
+                            <label for="name" class="block text-xs font-medium text-gray-700">Your Name</label>
                             <input
                                 type="text"
                                 name="name"
                                 id="name"
+                                autocomplete="name"
                                 value="{{ old('name', Auth::user()?->name) }}"
-                                class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-brand-purple focus:ring-brand-purple text-sm @error('name') border-red-500 @enderror"
+                                class="mt-1 block w-full rounded-lg border-gray-300 focus:border-brand-purple focus:ring-brand-purple text-sm @error('name') border-red-500 @enderror"
                                 required
                             >
                             @error('name')
@@ -32,13 +33,14 @@
                         </div>
 
                         <div>
-                            <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                            <label for="email" class="block text-xs font-medium text-gray-700">Email Address</label>
                             <input
                                 type="email"
                                 name="email"
                                 id="email"
+                                autocomplete="email"
                                 value="{{ old('email', Auth::user()?->email) }}"
-                                class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-brand-purple focus:ring-brand-purple text-sm @error('email') border-red-500 @enderror"
+                                class="mt-1 block w-full rounded-lg border-gray-300 focus:border-brand-purple focus:ring-brand-purple text-sm @error('email') border-red-500 @enderror"
                                 required
                             >
                             @error('email')
@@ -47,13 +49,13 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                         <div>
-                            <label for="topic" class="block text-sm font-medium text-gray-700">Inquiry Topic</label>
+                            <label for="topic" class="block text-xs font-medium text-gray-700">Inquiry Topic</label>
                             <select
                                 name="topic"
                                 id="topic"
-                                class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-brand-purple focus:ring-brand-purple text-sm @error('topic') border-red-500 @enderror"
+                                class="mt-1 block w-full rounded-lg border-gray-300 focus:border-brand-purple focus:ring-brand-purple text-sm @error('topic') border-red-500 @enderror"
                                 required
                             >
                                 <option value="">Select a topic...</option>
@@ -67,11 +69,11 @@
                         </div>
 
                         <div>
-                            <label for="device_model" class="block text-sm font-medium text-gray-700">Smartphone Model (Optional)</label>
+                            <label for="device_model" class="block text-xs font-medium text-gray-700">Smartphone Model (Optional)</label>
                             <select
                                 name="device_model"
                                 id="device_model"
-                                class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-brand-purple focus:ring-brand-purple text-sm @error('device_model') border-red-500 @enderror"
+                                class="mt-1 block w-full rounded-lg border-gray-300 focus:border-brand-purple focus:ring-brand-purple text-sm @error('device_model') border-red-500 @enderror"
                             >
                                 <option value="">General / Not model-specific</option>
                                 @foreach ($devices as $device)
@@ -88,14 +90,14 @@
                     </div>
 
                     <div>
-                        <label for="subject" class="block text-sm font-medium text-gray-700">Subject</label>
+                        <label for="subject" class="block text-xs font-medium text-gray-700">Subject</label>
                         <input
                             type="text"
                             name="subject"
                             id="subject"
                             value="{{ old('subject') }}"
                             placeholder="e.g. Confirming Digicel AWS Band 4 on Xiaomi 13T Pro Global ROM"
-                            class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-brand-purple focus:ring-brand-purple text-sm @error('subject') border-red-500 @enderror"
+                            class="mt-1 block w-full rounded-lg border-gray-300 focus:border-brand-purple focus:ring-brand-purple text-sm @error('subject') border-red-500 @enderror"
                             required
                         >
                         @error('subject')
@@ -104,13 +106,13 @@
                     </div>
 
                     <div>
-                        <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
+                        <label for="message" class="block text-xs font-medium text-gray-700">Message</label>
                         <textarea
                             name="message"
                             id="message"
                             rows="5"
                             placeholder="Tell us what you need help with..."
-                            class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-brand-purple focus:ring-brand-purple text-sm @error('message') border-red-500 @enderror"
+                            class="mt-1 block w-full rounded-lg border-gray-300 focus:border-brand-purple focus:ring-brand-purple text-sm @error('message') border-red-500 @enderror"
                             required
                         >{{ old('message') }}</textarea>
                         @error('message')
@@ -119,7 +121,7 @@
                     </div>
 
                     <div>
-                        <button type="submit" class="w-full flex justify-center py-3 px-4 rounded-lg shadow-sm text-sm font-semibold text-white bg-brand-purple hover:bg-brand-blue focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-purple transition duration-150">
+                        <button type="submit" class="w-full flex justify-center py-2.5 px-4 rounded-lg text-sm font-semibold text-white bg-brand-purple hover:bg-purple-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-purple transition">
                             Send Message
                         </button>
                     </div>
