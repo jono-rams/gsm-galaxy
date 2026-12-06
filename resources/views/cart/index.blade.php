@@ -113,7 +113,7 @@
                     @endforeach
                 </div>
 
-                <!-- Order Summary & VIP Discount Preview (AF06) -->
+                <!-- Order Summary & VIP Discount Preview -->
                 <div class="lg:col-span-4">
                     <div class="bg-white rounded-lg border border-gray-200 p-6 sticky top-6">
                         <h2 class="text-lg font-bold text-brand-dark pb-4 border-b border-gray-200">Order Summary</h2>

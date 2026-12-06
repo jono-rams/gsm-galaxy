@@ -83,6 +83,7 @@ class AdminProductController extends Controller
             'image_url' => $imageUrl,
         ]);
 
+        // Seed a default Global ROM variant right away so the new phone works on the storefront immediately
         FirmwareVariant::create([
             'product_id' => $product->id,
             'item_id' => $product->id,

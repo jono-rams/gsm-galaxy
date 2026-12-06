@@ -301,7 +301,7 @@
                 </div>
             </div>
 
-            <!-- Mobile Stacked Comparison Cards (NFR04 Responsive) -->
+            <!-- Mobile Stacked Comparison Cards -->
             <div class="md:hidden space-y-5 mb-8">
                 @foreach ($products as $product)
                     <div class="bg-white rounded-lg border border-gray-200 p-5">

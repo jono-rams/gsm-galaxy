@@ -35,7 +35,7 @@ class WizardController extends Controller
     }
 
     /**
-     * Save wizard preferences, award session-throttled XP, and redirect to GET results (PRG pattern).
+     * Save wizard preferences, award session-throttled XP, and redirect to results.
      */
     public function recommend(RecommendWizardRequest $request): RedirectResponse
     {
@@ -67,6 +67,7 @@ class WizardController extends Controller
             $xpJustAwarded = self::WIZARD_XP;
         }
 
+        // Redirect to a GET results route so refreshing or resetting never hits a 405 error
         return redirect()
             ->route('wizard.results')
             ->with('wizard_xp_awarded', $xpJustAwarded);
@@ -116,6 +117,7 @@ class WizardController extends Controller
             return true;
         });
 
+        // Fall back to the full active list if strict filters leave zero exact matches
         $usedFallback = false;
         if ($filtered->isEmpty()) {
             $filtered = $allActive;
@@ -174,7 +176,7 @@ class WizardController extends Controller
     }
 
     /**
-     * Retrieve saved wizard preferences or defaults for form hydration.
+     * Retrieve saved wizard preferences or defaults to pre-fill the form.
      *
      * @return array<string, mixed>
      */

@@ -22,7 +22,7 @@
             </div>
         </div>
 
-        <!-- Printable Digital Receipt Card (CF07) -->
+        <!-- Printable Digital Receipt Card -->
         <div class="bg-white rounded-lg border border-gray-200 overflow-hidden print:border-gray-300">
             <!-- Header Banner -->
             <div class="bg-brand-dark text-white p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-gray-800">

@@ -59,6 +59,7 @@ class CartController extends Controller
                 ?? $product->firmwareVariants->first();
         }
 
+        // Enforce CN ROM warning server-side as well, not just in the front-end modal
         if ($variant && $variant->isChineseRom() && ! $request->boolean('cn_disclaimer_acknowledged')) {
             return redirect()->back()->with(
                 'alert_error',
@@ -121,6 +122,7 @@ class CartController extends Controller
             ?? $product->firmwareVariants->firstWhere('rom_type', 'EEA')
             ?? $product->firmwareVariants->first();
 
+        // Don't automatically add a CN-only phone from a product card. Instead, send the user to the disclaimer first
         if ($variant && $variant->isChineseRom()) {
             return redirect()->route('store.details', $product->id)->with(
                 'alert_warning',

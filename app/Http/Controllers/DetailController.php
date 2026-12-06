@@ -40,6 +40,7 @@ class DetailController extends Controller
             ];
         })->values();
 
+        // Provide a default Global fallback if a product has no variant rows yet so the toggle still works
         if ($variants->isEmpty()) {
             $variants = collect([
                 [

@@ -94,6 +94,7 @@ class ProductController extends Controller
             $query->where('has_ois', true);
         }
 
+        // Use whereHas on firmwareVariants so filtering by Band 4 or ROM type doesn't duplicate parent product rows
         if ($request->boolean('band_4')) {
             $query->whereHas('firmwareVariants', function (Builder $q): void {
                 $q->where('supports_band_4', true);

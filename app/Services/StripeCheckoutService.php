@@ -59,6 +59,7 @@ class StripeCheckoutService
         $currency = strtolower((string) config('services.stripe.currency', 'ttd'));
         $discountMultiplier = max(0.0, 1 - ($vipDiscountPercent / 100));
 
+        // Swap in Stripe's literal {CHECKOUT_SESSION_ID} token after route() so Laravel doesn't URL-encode the braces
         $successUrl = str_replace(
             '__SESSION_ID__',
             '{CHECKOUT_SESSION_ID}',
@@ -82,6 +83,7 @@ class StripeCheckoutService
         foreach ($cartItems as $item) {
             $productName = $item->product?->model_name ?? $item->product?->title ?? 'Smartphone';
             $romLabel = $item->firmwareVariant ? $item->firmwareVariant->rom_type.' ROM' : 'Global ROM';
+            // Apply VIP discount to each unit price and convert to cents (Stripe's smallest currency unit)
             $discountedUnitPrice = round($item->getUnitPriceTtd() * $discountMultiplier, 2);
 
             $description = $vipDiscountPercent > 0
@@ -101,6 +103,7 @@ class StripeCheckoutService
             ];
         }
 
+        // Prefer pre-configured Stripe Shipping Rate IDs from .env, falling back to inline shipping_rate_data
         $stripeShippingRateId = $this->resolveStripeShippingRateId($shipping);
         if ($stripeShippingRateId !== null) {
             $payload['shipping_options'] = [
@@ -121,6 +124,7 @@ class StripeCheckoutService
             ];
         }
 
+        // Call Stripe's Checkout Sessions REST API directly via Laravel's HTTP client (no extra SDK required)
         $response = Http::withBasicAuth($secret, '')
             ->asForm()
             ->post('https://api.stripe.com/v1/checkout/sessions', $payload);

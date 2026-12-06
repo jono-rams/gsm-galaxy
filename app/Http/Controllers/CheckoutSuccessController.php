@@ -37,10 +37,12 @@ class CheckoutSuccessController extends Controller
             })
             ->firstOrFail();
 
+        // Ownership check (prevents one customer from viewing another customer's receipt by guessing the URL)
         if ((int) $order->user_id !== (int) $user->id) {
             abort(403, 'You are not authorized to view this order receipt.');
         }
 
+        // Always verify payment status directly with Stripe's API rather than trusting the success redirect URL
         if ($order->payment_provider === 'stripe' && $order->payment_status === 'unpaid') {
             $session = $this->stripeCheckoutService->retrieveSession((string) $order->payment_id);
 

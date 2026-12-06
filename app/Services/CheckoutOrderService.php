@@ -28,6 +28,7 @@ class CheckoutOrderService
         $netSubtotalTtd = max(0.0, round($subtotalTtd - $discountTtd, 2));
         $shippingTtd = $shipping ? round((float) $shipping->price, 2) : 0.0;
         $totalTtd = round($netSubtotalTtd + $shippingTtd, 2);
+        // Award 100 XP per TT$1,000 of net spend (after VIP discount), with a 50 XP floor for smaller orders
         $estimatedXp = $netSubtotalTtd > 0
             ? max(50, (int) floor($netSubtotalTtd / 1000) * 100)
             : 0;
@@ -79,12 +80,14 @@ class CheckoutOrderService
      */
     public function finalizeOrderPayment(Order $order, User $user): Order
     {
+        // Wrap stock deduction, XP award, and cart clearing in one transaction so partial failures roll back cleanly
         return DB::transaction(function () use ($order, $user): Order {
             $lockedOrder = Order::query()
                 ->whereKey($order->id)
                 ->lockForUpdate()
                 ->firstOrFail();
 
+            // Guard against double stock deduction or duplicate XP if the receipt URL is refreshed
             if ($lockedOrder->payment_status === 'paid') {
                 return $lockedOrder->load(['order_products.product', 'order_products.firmwareVariant', 'shipping']);
             }

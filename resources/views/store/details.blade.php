@@ -65,7 +65,7 @@
                     </div>
                 </div>
 
-                <!-- Right Details & Dynamic ROM Toggle (AF04) -->
+                <!-- Right Details & Dynamic ROM Toggle -->
                 <div class="lg:col-span-7 flex flex-col justify-between">
                     <div>
                         <h1 class="text-2xl sm:text-3xl font-bold text-brand-dark">{{ $product->model_name ?? $product->title }}</h1>
@@ -83,7 +83,7 @@
                             ></span>
                         </div>
 
-                        <!-- Dynamic ROM Selection Toggle (AF04) -->
+                        <!-- Dynamic ROM Selection Toggle -->
                         <div class="mt-5">
                             <div class="flex items-center justify-between mb-2">
                                 <span class="text-xs font-semibold text-brand-dark">Select Regional Firmware Variant (ROM)</span>
@@ -167,7 +167,7 @@
                         </div>
                     </form>
 
-                    <!-- Add to Comparison Action (CF04) -->
+                    <!-- Add to Comparison Action -->
                     <div class="mt-3">
                         @if (in_array($product->id, (array) session('compare_ids', []), true))
                             <a href="{{ route('compare.index') }}" class="inline-flex items-center justify-center w-full py-2.5 px-4 rounded-lg bg-purple-50 hover:bg-purple-100 text-brand-purple border border-purple-200 text-xs font-semibold transition no-underline">
@@ -186,7 +186,7 @@
             </div>
         </div>
 
-        <!-- Full Technical Specifications (CF02) -->
+        <!-- Full Technical Specifications -->
         <div class="mt-6 bg-white rounded-lg border border-gray-200 p-6">
             <h2 class="text-lg font-bold text-brand-dark mb-4">Full Hardware &amp; Compatibility Specification</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
@@ -251,7 +251,7 @@
         @endif
     </div>
 
-    <!-- Chinese ROM Compatibility Disclaimer Modal (AF04) -->
+    <!-- Chinese ROM Compatibility Disclaimer Modal -->
     <div
         x-show="showCnModal"
         style="display: none;"

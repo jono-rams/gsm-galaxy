@@ -40,6 +40,7 @@ class CompareController extends Controller
                 }
             }
 
+            // Clean up any deleted or inactive product IDs still sitting in the session
             if ($validIds !== $compareIds) {
                 $request->session()->put(self::SESSION_KEY, $validIds);
                 $compareIds = $validIds;
@@ -106,6 +107,7 @@ class CompareController extends Controller
         $compareIds = $this->getCompareIds($request);
         $label = $product->model_name ?? $product->title;
 
+        // Using alert_success/alert_warning keys so PHPFlasher's SessionMiddleware doesn't consume our Tailwind banners
         if (in_array($product->id, $compareIds, true)) {
             return redirect()->route('compare.index')->with('alert_warning', "{$label} is already in your comparison list.");
         }
@@ -144,7 +146,7 @@ class CompareController extends Controller
     }
 
     /**
-     * Rank an IP ingress protection rating for comparison highlighting.
+     * Rank an IP rating for comparison highlighting.
      */
     public static function ipRatingRank(?string $rating): int
     {
@@ -173,7 +175,7 @@ class CompareController extends Controller
     }
 
     /**
-     * Compute winning benchmark values across compared products for row highlighting.
+     * Compute the best spec values across compared products for row highlighting.
      *
      * @param  \Illuminate\Support\Collection<int, Product>  $products
      * @return array<string, float|int|null>

@@ -216,10 +216,11 @@ class ChatbotController extends Controller
     }
 
     /**
-     * Extract an explicit TTD budget ceiling from natural-language input.
+     * Extract a TTD budget limit from the user's message, if mentioned.
      */
     protected function extractBudgetTtd(string $message): ?float
     {
+        // Pull out numbers like "under 4500" or "TT$4,500" from free-text chat questions
         if (preg_match('/(?:under|below|max|budget|tt\$|\$)\s*(\d[\d,]{2,5})/i', $message, $matches) === 1) {
             $numeric = (float) str_replace(',', '', $matches[1]);
             if ($numeric >= 1000 && $numeric <= 20000) {

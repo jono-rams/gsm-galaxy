@@ -126,6 +126,7 @@ class CheckoutController extends Controller
 
         $orderNo = 'GSM-'.now()->format('Ymd').'-'.strtoupper(Str::random(4));
 
+        // Create the order as unpaid first; stock deduction and XP happen only after Stripe confirms payment
         $order = DB::transaction(function () use ($request, $user, $cartItems, $shipping, $totals, $orderNo): Order {
             $order = Order::create([
                 'user_id' => $user->id,

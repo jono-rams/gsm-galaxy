@@ -12,7 +12,7 @@ class HeuristicScoringService
     public const string WIZARD_SESSION_KEY = 'wizard_preferences';
 
     /**
-     * Default baseline weights (Caribbean humidity/durability + high-contrast camera optics).
+     * Default baseline weights favoring durability and camera performance.
      *
      * @var array<string, float>
      */
@@ -26,7 +26,7 @@ class HeuristicScoringService
     ];
 
     /**
-     * Record behavioural telemetry when a user views a smartphone detail page.
+     * Record session telemetry when a user views a smartphone detail page.
      */
     public function recordProductView(Request $request, Product $product): void
     {
@@ -56,7 +56,7 @@ class HeuristicScoringService
     }
 
     /**
-     * Record behavioural telemetry when a user applies catalogue hardware filters.
+     * Record session telemetry when a user applies store filters.
      */
     public function recordFilterInteraction(Request $request): void
     {
@@ -89,7 +89,7 @@ class HeuristicScoringService
     }
 
     /**
-     * Retrieve normalized behavioural telemetry counters from the session.
+     * Retrieve session telemetry counters.
      *
      * @return array{gaming_views: int, camera_views: int, durability_views: int, battery_views: int, budget_views: int}
      */
@@ -138,6 +138,7 @@ class HeuristicScoringService
             $totalSignals = array_sum($telemetry);
 
             if ($totalSignals > 0) {
+                // Cap session boosts so browsing a single category doesn't completely override the other specs
                 $raw['gaming'] += min(28.0, $telemetry['gaming_views'] * 7.0);
                 $raw['camera'] += min(20.0, $telemetry['camera_views'] * 5.0);
                 $raw['durability'] += min(20.0, $telemetry['durability_views'] * 5.0);
@@ -156,6 +157,7 @@ class HeuristicScoringService
             }
         }
 
+        // Normalize weights so they always sum to 1.0 even after telemetry or wizard boosts
         $sum = array_sum($raw);
         $normalized = [];
         foreach ($raw as $key => $value) {
@@ -173,7 +175,7 @@ class HeuristicScoringService
     }
 
     /**
-     * Score a smartphone deterministically (0-100%) with an explainable reason tag and pillar breakdown.
+     * Calculate a weighted match score (45-99) along with a summary reason and category breakdown.
      *
      * @param  array<string, mixed>|null  $context
      * @return array{score: int, reason: string, mode: string, mode_label: string, breakdown: array<string, int>}
@@ -192,11 +194,13 @@ class HeuristicScoringService
             'value' => $this->scoreValue($product),
         ];
 
+        // Weighted sum across all 6 hardware categories (each category is scored 0-100)
         $weightedSum = 0.0;
         foreach ($pillarScores as $pillar => $pillarScore) {
             $weightedSum += $pillarScore * ($weights[$pillar] ?? 0.0);
         }
 
+        // Clamp scores to 45-99 so no device looks completely unusable or claims a "perfect" 100%
         $finalScore = max(45, min(99, (int) round($weightedSum)));
 
         return [
@@ -351,6 +355,7 @@ class HeuristicScoringService
      */
     protected function buildReasonTag(Product $product, array $pillarScores, array $weights): string
     {
+        // Rank categories by actual weighted contribution so the reason text reflects what drove the score
         $contributions = [];
         foreach ($pillarScores as $pillar => $score) {
             $contributions[$pillar] = $score * ($weights[$pillar] ?? 0.0);

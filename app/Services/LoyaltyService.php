@@ -49,6 +49,7 @@ class LoyaltyService
         }
 
         if ($currentTier === 'Silver') {
+            // Measure progress within the Silver band (250 to 600 XP) rather than from 0
             $span = self::GOLD_THRESHOLD - self::SILVER_THRESHOLD;
             $gained = max(0, $xp - self::SILVER_THRESHOLD);
             $progress = (int) min(99, round(($gained / $span) * 100));
@@ -159,6 +160,7 @@ class LoyaltyService
         $modelName = $product->model_name ?? $product->title;
         $sessionKey = "xp_awarded.review_product_{$product->id}";
 
+        // Check both the database log and current session so users can only earn review XP once per phone
         $alreadyReviewedInDb = $user->xpLogs()
             ->where('action_type', 'review_submitted')
             ->where('description', 'like', "%{$modelName}%")
